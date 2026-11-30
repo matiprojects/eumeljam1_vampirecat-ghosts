@@ -1,24 +1,28 @@
-using System;
-
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public PlayerNeeds _playerNeeds; 
+    public Animator _animator;
+    
     private PlayerControllerInput _input;
-    private PlayerNeeds _playerNeeds; 
-    
-    [SerializeField] private float movementSpeed; 
-    [SerializeField] private float _maxMoveSpeed = 100;
-    [SerializeField] private float rotationSpeed;
-    
-    private Rigidbody _rigidbody;
-    private Vector2 velocity;
-    private SpriteRenderer _spriteRenderer; 
-    private Animator _animator;
 
-    private bool stopMovement = false; 
-    private float moveStopTimer = 0; 
-    private float moveStopCooldown = 3;
+    public enum AnimationBool
+    {
+        peeing, 
+        drinking,
+        beingStroked
+    }
+    
+    private List<IInteractable> overlappingObjects = new List<IInteractable>(); 
+    private Rigidbody _rigidbody;
+    private Vector2 _velocity;
+    private SpriteRenderer _spriteRenderer; 
+
+    private bool _stopMovement = false;
+
     
     private void Awake()
     {
@@ -26,27 +30,20 @@ public class PlayerController : MonoBehaviour
         _animator = GetComponent<Animator>();
         _input = GetComponent<PlayerControllerInput>(); 
         _rigidbody =  GetComponent<Rigidbody>();
-        _spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-
+    
     private void FixedUpdate()
     {
-        if (stopMovement)
+        if (_stopMovement)
         {
-            _rigidbody.linearVelocity = Vector3.zero; 
-            // Play Animation
-            moveStopTimer += Time.deltaTime;
-            if (moveStopTimer >= moveStopCooldown)
-            {
-                stopMovement = false;
-                moveStopTimer = 0; 
-            }
+            ResetMovement(); 
             return; 
         }
         
-        Vector3 move = new Vector3(_input._movementInputVector.x, 0, _input._movementInputVector.y) * movementSpeed;
-        _rigidbody.linearVelocity = Vector3.ClampMagnitude(move, _maxMoveSpeed);
+        Vector3 move = new Vector3(_input._movementInputVector.x, 0, _input._movementInputVector.y) * GlobalVariableSettings.Instance.playerMovementSpeed;
+        _rigidbody.linearVelocity = Vector3.ClampMagnitude(move, GlobalVariableSettings.Instance.playerMaxMovementSpeed);
 
         _animator.SetFloat("moveSpeed", move.magnitude);
         
@@ -54,46 +51,106 @@ public class PlayerController : MonoBehaviour
             _spriteRenderer.flipX = true;
         else if (_rigidbody.linearVelocity.x < 0)
             _spriteRenderer.flipX = false;
-        
+
+        // Deletes all destroyed GameObject
+        for(int i = overlappingObjects.Count - 1; i >= 0; i--)
+        {
+            if (overlappingObjects[i] as Object == null)
+            {
+                Debug.Log("Removed " + overlappingObjects[i]);
+                overlappingObjects.RemoveAt(i); 
+            }
+        }
+        //Debug.Log("Count of overlapping Interactables: " + overlappingObjects.Count);
         if (_input._interact)
         {
-            stopMovement = true; 
-            if (_playerNeeds.reachingEnemy)
+            IInteractable target = null; 
+            
+            foreach (IInteractable overlapping in overlappingObjects)
             {
-                StartCoroutine(_playerNeeds.StrokeByEnemy());
-                ReachingReset();
+                target = overlapping;
+                if (overlapping.Priority == 0)
+                    break; 
             }
-            else if (_playerNeeds.reachingHuman)
+            Debug.Log("Target: " + target);
+            if (target != null)
             {
-                StartCoroutine(_playerNeeds.DrinkBlood());
-                ReachingReset();
+                target.Interact(this);
             }
-            else if (_playerNeeds.reachingToilet)
-            {
-                if (_playerNeeds.BladderValue > 0)
-                {
-                    StartCoroutine(_playerNeeds.GoingOnToilet());
-                    ReachingReset();
-                }
-                else
-                    stopMovement = false;
-            }
-            else
-            {
-                stopMovement = false; 
-            }
+        }
+      
+    }
+    
+    private void ResetMovement()
+    {
+        _rigidbody.linearVelocity = Vector3.zero; 
+        _animator.SetFloat("moveSpeed", 0);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!overlappingObjects.Contains(other.GetComponent<IInteractable>()))
+        {
+            overlappingObjects.Add(other.GetComponent<IInteractable>()); 
         }
     }
 
-    private void ReachingReset()
+    private void OnTriggerExit(Collider other)
     {
-        _playerNeeds.reachingEnemy = false; 
-        _playerNeeds.reachingHuman = false; 
-        _playerNeeds.reachingToilet = false;
+        overlappingObjects.Remove(other.GetComponent<IInteractable>()); 
     }
 
-    public void StopMovement(bool stop)
+    public IEnumerator MoveToPosition(Vector3 resetPosition, Vector3 moveToPosition, float duration, AnimationBool animationBool)
     {
-        stopMovement = stop; 
+        _stopMovement = true;
+        _animator.SetBool(GetAnimationBool(animationBool), true);
+        float transitionTimer = 0;
+        Debug.Log("While 1 Started");
+        while (transitionTimer < GlobalVariableSettings.Instance.animationTransitionDuration)
+        {
+            float t = transitionTimer / GlobalVariableSettings.Instance.animationTransitionDuration; 
+            transitionTimer += Time.deltaTime; 
+            transform.position = Vector3.Lerp(transform.position, moveToPosition, t);
+            yield return null; 
+        }
+        Debug.Log("While 1 Ended");
+        transform.position = moveToPosition; 
+
+        yield return new WaitForSeconds(duration); 
+
+        _animator.SetBool(GetAnimationBool(animationBool), false);
+        
+        Debug.Log("While 2 started");
+        transitionTimer = 0;
+        while (transitionTimer < GlobalVariableSettings.Instance.animationTransitionDuration)
+        {
+            float t = transitionTimer / GlobalVariableSettings.Instance.animationTransitionDuration; 
+            transitionTimer += Time.deltaTime; 
+            transform.position = Vector3.Lerp(transform.position, resetPosition, t);
+            yield return null; 
+        }
+        Debug.Log("While 2 ended");
+        transform.position = resetPosition;
+        _stopMovement = false; 
     }
+
+    public string GetAnimationBool(AnimationBool animationBool)
+    {
+        string animationBoolString = "";
+        switch (animationBool)
+        {
+            case AnimationBool.drinking:
+                animationBoolString = "drinking";
+                break; 
+            case AnimationBool.beingStroked: 
+                animationBoolString = "beingStroked";
+                break; 
+            case AnimationBool.peeing: 
+                animationBoolString = "peeing";
+                break; 
+        }
+        //Debug.Log("animationBoolString: " + animationBoolString);
+        return animationBoolString; 
+    }
+
 }

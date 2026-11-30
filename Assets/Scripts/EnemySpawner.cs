@@ -13,6 +13,9 @@ public class EnemySpawner : MonoBehaviour
     private List<GameObject> _enemies; 
     
     public int spawnTimer = 3;
+    public int enemySpeed = 10;
+    public int enemyDamage = 100;
+    public int enemyMoveSpeedReductor = 3;
     float _timer = 0;
 
     private void Start()
@@ -41,6 +44,6 @@ public class EnemySpawner : MonoBehaviour
         //Debug.Log("Random Number: "+ randomNumber);
         GameObject enemy = Instantiate(_enemyPrefab, _spawnPoints[randomNumber]);
         //Debug.Log("Spawned Enemy: " + enemy);
-        enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference); 
+        enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference, enemySpeed, enemyDamage, enemyMoveSpeedReductor); 
     }
 }

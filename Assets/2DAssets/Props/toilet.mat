@@ -101,7 +101,7 @@ Material:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _bodyColor: {r: 0.80718225, g: 0.84506595, b: 0.9150943, a: 1}
     - _furColor: {r: 0.77095944, g: 0.8771766, b: 0.9339623, a: 1}
-    - _highlightColor: {r: 0.14244395, g: 0.16178012, b: 0.31132078, a: 1}
+    - _highlightColor: {r: 0.51530796, g: 0.5212068, b: 0.5660378, a: 1}
     - _mouthColor: {r: 0.8584906, g: 0.62767, b: 0.62767, a: 1}
     - _otherColor: {r: 1, g: 1, b: 1, a: 1}
     - _outlineColor: {r: 0, g: 0, b: 0, a: 1}

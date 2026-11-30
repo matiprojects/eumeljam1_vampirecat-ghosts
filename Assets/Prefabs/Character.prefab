@@ -131,9 +131,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c72b43dbfc2f9a49bebf58bf8c59d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _playerNeeds: {fileID: 0}
+  _animator: {fileID: 0}
   movementSpeed: 25
   _maxMoveSpeed: 45
   rotationSpeed: 15
+  animationDuration: 3
+  transitionDuration: 0.2
 --- !u!114 &3497892112395026849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,16 +197,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   SatietyValue: 100
   BladderValue: 0
-  reachingHuman: 0
-  reachingToilet: 0
-  reachingEnemy: 0
-  SatietySlider: {fileID: 0}
-  BladderSlider: {fileID: 0}
-  _humanLogic: {fileID: 0}
-  eatingDamage: 50
-  bladderValue: 50
-  peeingPosition: {fileID: 0}
-  resetPeeingPosition: {fileID: 0}
+  EatingDamage: 50
+  BladderDamage: 50
+  _satietySlider: {fileID: 0}
+  _bladderSlider: {fileID: 0}
+  _sliderAnimationSpeed: 1
+  _standardLoosingValue: 2
+  _loosingSatietyTime: 1
+  _gainingBladderTime: 1
 --- !u!1 &2966900398404386469
 GameObject:
   m_ObjectHideFlags: 0
