@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class PlayerController : MonoBehaviour
 {
@@ -8,7 +10,10 @@ public class PlayerController : MonoBehaviour
     public Animator _animator;
     
     private PlayerControllerInput _input;
-
+    private bool zoomieActivated = false;
+    private float zoomieTimer = 0;
+    private float currentMovementSpeed; 
+    
     public enum AnimationBool
     {
         peeing, 
@@ -33,7 +38,11 @@ public class PlayerController : MonoBehaviour
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-    
+    private void Start()
+    {
+        currentMovementSpeed = GlobalVariableSettings.Instance.playerMovementSpeed; 
+    }
+
     private void FixedUpdate()
     {
         if (_stopMovement)
@@ -42,7 +51,7 @@ public class PlayerController : MonoBehaviour
             return; 
         }
         
-        Vector3 move = new Vector3(_input._movementInputVector.x, 0, _input._movementInputVector.y) * GlobalVariableSettings.Instance.playerMovementSpeed;
+        Vector3 move = new Vector3(_input._movementInputVector.x, 0, _input._movementInputVector.y) * currentMovementSpeed;
         _rigidbody.linearVelocity = Vector3.ClampMagnitude(move, GlobalVariableSettings.Instance.playerMaxMovementSpeed);
 
         _animator.SetFloat("moveSpeed", move.magnitude);
@@ -73,14 +82,29 @@ public class PlayerController : MonoBehaviour
                     break; 
             }
             Debug.Log("Target: " + target);
-            if (target != null)
+            if (target != null && target.CanBeInteractedWith)
             {
+                Debug.Log(target.CanBeInteractedWith); 
                 target.Interact(this);
             }
         }
       
     }
-    
+
+    private void Update()
+    {
+        if (zoomieActivated)
+        {
+            zoomieTimer += Time.deltaTime;
+            if (zoomieTimer >= GlobalVariableSettings.Instance.playerZoomieDuration)
+            {
+                currentMovementSpeed = GlobalVariableSettings.Instance.playerMovementSpeed;
+                zoomieTimer = 0;
+                zoomieActivated = false;
+            }
+        }
+    }
+
     private void ResetMovement()
     {
         _rigidbody.linearVelocity = Vector3.zero; 
@@ -105,7 +129,7 @@ public class PlayerController : MonoBehaviour
         _stopMovement = true;
         _animator.SetBool(GetAnimationBool(animationBool), true);
         float transitionTimer = 0;
-        Debug.Log("While 1 Started");
+
         while (transitionTimer < GlobalVariableSettings.Instance.animationTransitionDuration)
         {
             float t = transitionTimer / GlobalVariableSettings.Instance.animationTransitionDuration; 
@@ -113,14 +137,13 @@ public class PlayerController : MonoBehaviour
             transform.position = Vector3.Lerp(transform.position, moveToPosition, t);
             yield return null; 
         }
-        Debug.Log("While 1 Ended");
+
         transform.position = moveToPosition; 
 
         yield return new WaitForSeconds(duration); 
 
         _animator.SetBool(GetAnimationBool(animationBool), false);
-        
-        Debug.Log("While 2 started");
+ 
         transitionTimer = 0;
         while (transitionTimer < GlobalVariableSettings.Instance.animationTransitionDuration)
         {
@@ -129,9 +152,15 @@ public class PlayerController : MonoBehaviour
             transform.position = Vector3.Lerp(transform.position, resetPosition, t);
             yield return null; 
         }
-        Debug.Log("While 2 ended");
         transform.position = resetPosition;
-        _stopMovement = false; 
+        _stopMovement = false;
+
+        if (animationBool == AnimationBool.drinking)
+        {
+            zoomieActivated = true; 
+            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed; 
+        }
+         
     }
 
     public string GetAnimationBool(AnimationBool animationBool)

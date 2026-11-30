@@ -8,7 +8,7 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     [SerializeField] private float _minMoveSpeed = 3; 
     
     [NonSerialized] public Animator _animator;
-    [NonSerialized] public bool _IsStroking = false;
+    [NonSerialized] public bool _isStroking = false;
     
     private float _moveSpeedReductor = 0.1f;
     private int _attackDamage; 
@@ -19,11 +19,14 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     
     private Vector3 _enemyOffsetStroking = new Vector3(5, 0, 0); 
     private bool _targetReached = false;
+    private bool _canBeInteractedWith = true;
     
     public Vector3 InteractionPosition { get { return GetComponent<InteractableObject>().InteractionPosition; } }
     public Vector3 ResetPosition { get { return GetComponent<InteractableObject>().ResetPosition; } }
     public int Priority { get { return GetComponent<InteractableObject>().Priority; } }
     public float InteractionDuration { get { return GetComponent<InteractableObject>().InteractionDuration; } }
+
+    public bool CanBeInteractedWith { get { return _canBeInteractedWith; } } 
     
     // Initiates by Spawn from EnemySpawner
     public void InitEnemy(GameObject humanReference, float speed, int damage, float moveSpeedReductor)
@@ -33,18 +36,20 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         _moveSpeed = speed;
         _attackDamage = damage;
         _moveSpeedReductor = moveSpeedReductor;
+        _canBeInteractedWith = true; 
+        _humanLogic.OnHumanAwakening += ReactToAwakeningHuman;
     }
 
     
     private void Awake()
     {
-        _spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
-        _animator = GetComponentInChildren<Animator>(); 
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _animator = GetComponentInChildren<Animator>();
     }
 
     void Update()
     {
-        if (_targetReached || _IsStroking)
+        if (_targetReached || _isStroking)
             return;
 
         if(_moveSpeed > _minMoveSpeed)
@@ -70,6 +75,7 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
 
     private void TargetReached()
     {
+        _canBeInteractedWith = false; 
         _targetReached = true; 
         StartCoroutine(AttackRoutine()); 
     }
@@ -78,24 +84,42 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     {
         GetComponent<SphereCollider>().enabled = false; 
         _animator.SetBool("reachedHuman", true);
-        _humanLogic.isBeingGhosted = true; 
+        _humanLogic.BeingGhosted(true); 
         _humanLogic.ChangeHealthValue(-_attackDamage);
         yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyAttackDuration); 
-        _humanLogic.isBeingGhosted = false; 
+        _humanLogic.BeingGhosted(false); 
         Destroy(gameObject); 
     }
 
     
     public void Interact(PlayerController playerController)
     {
-        if(!_targetReached)
+        if (!_targetReached)
+        {
+            _canBeInteractedWith = false;
             StartCoroutine(StrokeByEnemy(playerController));
+        }
     }
 
+    private void ReactToAwakeningHuman()
+    {
+        if (!_targetReached)
+        {
+            _canBeInteractedWith = false; 
+            StartCoroutine(IsDisappearing()); 
+        }
+    }
+    
+    public IEnumerator IsDisappearing()
+    {
+        _animator.SetTrigger("disappearing");
+        yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyDisappearingDuration);
+        Destroy(gameObject);
+    }
 
     public IEnumerator StrokeByEnemy(PlayerController playerController)
-    { 
-        _IsStroking = true; 
+    {
+        _isStroking = true; 
         _animator.SetBool("stroking", true);
 
         Vector3 targetLocation = new Vector3(playerController.transform.position.x, transform.position.y, playerController.transform.position.z) - _enemyOffsetStroking;

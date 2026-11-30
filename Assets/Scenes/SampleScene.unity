@@ -554,9 +554,12 @@ MonoBehaviour:
   eatingDuration: 1
   enemyAttackDuration: 1
   enemyStrokingDuration: 2
-  enemyDyingDuration: 0.3
+  enemyDyingDuration: 0.5
+  enemyDisappearingDuration: 0.5
   playerMovementSpeed: 35
-  playerMaxMovementSpeed: 45
+  playerMaxMovementSpeed: 100
+  playerZoomieDuration: 7
+  humanMoveSpeed: 10
   eatingDamage: 50
   bladderValue: 50
 --- !u!1 &322152272
@@ -2632,6 +2635,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3420426944087513708, guid: c7147a165c97c424e93d6a7f585d98b7, type: 3}
+      propertyPath: _spline
+      value: 
+      objectReference: {fileID: 1876639928}
     - target: {fileID: 3455353579606983242, guid: c7147a165c97c424e93d6a7f585d98b7, type: 3}
       propertyPath: m_LocalPosition.y
       value: 7.65
@@ -2999,6 +3006,218 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3455353579606983242, guid: c7147a165c97c424e93d6a7f585d98b7, type: 3}
   m_PrefabInstance: {fileID: 1749649340}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1876639927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1876639929}
+  - component: {fileID: 1876639928}
+  m_Layer: 0
+  m_Name: HumanMovingSpline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1876639928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876639927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 1.9
+        y: 7.38
+        z: -1.88
+      TangentIn:
+        x: -0
+        y: -0
+        z: -2.5481765
+      TangentOut:
+        x: 0
+        y: 0
+        z: 2.5481765
+      Rotation:
+        value:
+          x: -0.0000000041964032
+          y: -0.58601826
+          z: 0.0000000058024403
+          w: 0.8102978
+    - Position:
+        x: -22.3
+        y: 7.38
+        z: 6.1
+      TangentIn:
+        x: -0
+        y: -0
+        z: -7.284392
+      TangentOut:
+        x: 0
+        y: 0
+        z: 6.8699446
+      Rotation:
+        value:
+          x: 0.00046304928
+          y: -0.3730978
+          z: -0.0011514805
+          w: 0.9277911
+    - Position:
+        x: -28.50057
+        y: 7.38
+        z: 27.9
+      TangentIn:
+        x: -0
+        y: -0
+        z: -3.8801367
+      TangentOut:
+        x: 0
+        y: 0
+        z: 3.8573
+      Rotation:
+        value:
+          x: -0.0012010986
+          y: 0.36745432
+          z: -0.0030400383
+          w: 0.9300359
+    - Position:
+        x: -6.6005692
+        y: 7.38
+        z: 23.2
+      TangentIn:
+        x: -0
+        y: -0
+        z: -6.948147
+      TangentOut:
+        x: 0
+        y: 0
+        z: 7.6916595
+      Rotation:
+        value:
+          x: 0.0004916668
+          y: 0.6048912
+          z: 0.00064726244
+          w: 0.7963078
+    - Position:
+        x: 13.399429
+        y: 7.38
+        z: 42
+      TangentIn:
+        x: -0
+        y: -0
+        z: -6.7328744
+      TangentOut:
+        x: 0
+        y: 0
+        z: 6.2907248
+      Rotation:
+        value:
+          x: -0.00028156664
+          y: 0.6893353
+          z: -0.000295912
+          w: 0.72444236
+    - Position:
+        x: 32.4
+        y: 7.38
+        z: 27.4
+      TangentIn:
+        x: -0
+        y: -0
+        z: -4.6641726
+      TangentOut:
+        x: 0
+        y: 0
+        z: 3.008939
+      Rotation:
+        value:
+          x: -0.0013529961
+          y: 0.67982316
+          z: -0.0014595726
+          w: 0.73337334
+    - Position:
+        x: 39.3
+        y: 7.38
+        z: 34.6
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1.9546757
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1.9546757
+      Rotation:
+        value:
+          x: 4.0069693e-16
+          y: 0.89245087
+          z: -7.926583e-16
+          w: 0.45114452
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
+--- !u!4 &1876639929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876639927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1963782267
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,6 +3337,7 @@ MonoBehaviour:
   - {fileID: 1815056843}
   - {fileID: 328639337}
   - {fileID: 585119009}
+  _enemies: []
   spawnTimer: 3
   enemySpeed: 10
   enemyDamage: 100
@@ -3688,6 +3908,7 @@ SceneRoots:
   - {fileID: 1122756641}
   - {fileID: 288426955}
   - {fileID: 1132657021}
+  - {fileID: 1876639929}
   - {fileID: 18748791}
   - {fileID: 603219771}
   - {fileID: 353068510}

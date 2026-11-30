@@ -16,9 +16,7 @@ public class PlayerNeeds : MonoBehaviour
     private EnemyBehavior _touchingEnemyBehavior;
     
     private int _maxSliderValue = 100;
-    private float _lerpMoveDuration = 0.2f;
     
-    [SerializeField] private float _sliderAnimationSpeed = 0; 
     [SerializeField] private int _standardLoosingValue = 2;
     [SerializeField] private float _loosingSatietyTime = 1f;
     [SerializeField] private float _gainingBladderTime = 1f;

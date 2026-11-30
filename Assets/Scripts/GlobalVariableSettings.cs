@@ -11,9 +11,13 @@ public class GlobalVariableSettings : MonoBehaviour
     public float enemyAttackDuration; 
     public float enemyStrokingDuration;
     public float enemyDyingDuration;
+    public float enemyDisappearingDuration;
 
-    public float playerMovementSpeed = 35; 
-    public float playerMaxMovementSpeed = 45; 
+    public float playerMovementSpeed = 35;  
+    public float playerMaxMovementSpeed = 45;
+    public float playerZoomieDuration = 3;
+
+    public float humanMoveSpeed = 10; 
     
     // Player Behavior 
     public int eatingDamage = 50; 
