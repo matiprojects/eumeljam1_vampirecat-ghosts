@@ -40,7 +40,11 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         _humanLogic.OnHumanAwakening += ReactToAwakeningHuman;
     }
 
-    
+    private void OnDisable()
+    {
+        _humanLogic.OnHumanAwakening -= ReactToAwakeningHuman;
+    }
+
     private void Awake()
     {
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -120,7 +124,7 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     public IEnumerator StrokingCat(PlayerController playerController)
     {
         _isStroking = true;
-        GameManager.Instance.caressedByGhost++;
+        GameManager.Instance.strokeByGhost++;
         _animator.SetBool("stroking", true);
 
         Vector3 targetLocation = new Vector3(playerController.transform.position.x, transform.position.y, playerController.transform.position.z) - _enemyOffsetStroking;

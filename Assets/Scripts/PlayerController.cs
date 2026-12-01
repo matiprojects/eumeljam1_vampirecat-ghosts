@@ -48,7 +48,6 @@ public class PlayerController : MonoBehaviour
     {
         if (_stopMovement)
         {
-            ResetMovement(); 
             return; 
         }
         
@@ -148,6 +147,7 @@ public class PlayerController : MonoBehaviour
     public IEnumerator MoveToPosition(Vector3 resetPosition, Vector3 moveToPosition, float duration, AnimationBool animationBool)
     {
         _stopMovement = true;
+        ResetMovement(); 
         _animator.SetBool(GetAnimationBool(animationBool), true);
         float transitionTimer = 0;
 

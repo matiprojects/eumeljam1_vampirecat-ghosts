@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Globalization;
+using EasyTextEffects;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -21,23 +23,24 @@ public enum GameOverMethods
 
 public class GameManager : MonoBehaviour
 {
+    public Action OnEndNight; 
     public static GameManager Instance;
     public GameState _gameState;
     public GameOverMethods _gameOverMethod; 
     private GameState _lastGameState;
     
-    [SerializeField] private float currentNightTime;
-    [SerializeField] private float nightDuration = 0;
+    [SerializeField] private float currentNightTime = 0;
+    [SerializeField] private float nightDuration = 180;
     [SerializeField] private EnemySpawner _enemySpawner;
-    [SerializeField] private Animator _phasenInfoTextAnimator;
+    [SerializeField] private TextEffect _phasenInfoTextEffect;
 
     public Color[] NightColors;
     public Color[] DayColors;
-    public String[] colorShaderNames; 
+    public String[] colorShaderNames;
     
     // Gameplay Variables 
     public int survivedNightCount = 0;
-    public int caressedByGhost = 0;
+    public int strokeByGhost = 0;
     public int destroyedStuff = 0;
     public int zoomieCount = 0; 
     
@@ -88,25 +91,36 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 0;
                 break;
             case GameState.Daypause:
+                StartingColorChange(DayColors);
                 survivedNightCount++;
+                GameUI.Instance.UpdateDayCounter();
+                GameUI.Instance.ChangeDayTimeSliderValue(0);
+                OnEndNight.Invoke();
                 break; 
         }
     }
 
     private void Update()
     {
-       
-        
+        if (_gameState == GameState.AttackGameplay)
+        {
+            currentNightTime += Time.deltaTime; 
+            GameUI.Instance.ChangeDayTimeSliderValue((currentNightTime / nightDuration) * 100);
+            if (currentNightTime >= currentNightTime)
+            {
+                currentNightTime = 0; 
+                ChangeGameState(GameState.Daypause);
+            }
+        }
     }
+
+
     private IEnumerator StartingNightRoutine()
     {
-        Debug.Log("Starting NightRoutine");
         StartingColorChange(NightColors);
-        _phasenInfoTextAnimator.Play("InfoTextBlendIn");
-       
-        yield return new WaitForSeconds(2f);
-        
-        _enemySpawner.StartingSpawner();
+        _phasenInfoTextEffect.gameObject.SetActive(true);
+        yield return new WaitForSeconds(3f);
+        _phasenInfoTextEffect.gameObject.SetActive(false);
         
         yield return new WaitForSeconds(nightDuration);
         _enemySpawner.StoppingSpawner();
@@ -116,8 +130,6 @@ public class GameManager : MonoBehaviour
     {
         for(int i = 0; i < colors.Length; i++)
             StartCoroutine(ColorChange(colorShaderNames[i], colors[i]));
-        
-        ChangeGameState(GameState.AttackGameplay);
     }
     
 
@@ -138,8 +150,4 @@ public class GameManager : MonoBehaviour
     }
     
 
-    private void StartingPhase()
-    {
-        
-    }
 }

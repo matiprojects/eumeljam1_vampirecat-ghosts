@@ -12,23 +12,19 @@ public class EnemySpawner : MonoBehaviour
     private Coroutine GhostSpawningRoutine; 
     
     public List<GameObject> _enemies; 
-    public int spawnTimer = 3;
-    public int enemySpeed = 10;
-    public int enemyDamage = 100;
-    public int enemyMoveSpeedReductor = 3;
-    
-    private void Start()
+
+    private void OnEnable()
     {
         _humanReference.GetComponent<HumanLogic>().OnHumanAwakening += ReactToAwakeningHuman;   
         _humanReference.GetComponent<HumanLogic>().OnHumanSleeping += ReactToSleepingHuman;   
-        
     }
 
-    public void StartingSpawner()
+    private void OnDisable()
     {
-        GhostSpawningRoutine = StartCoroutine(SpawnRoutine()); 
+        _humanReference.GetComponent<HumanLogic>().OnHumanAwakening -= ReactToAwakeningHuman;   
+        _humanReference.GetComponent<HumanLogic>().OnHumanSleeping -= ReactToSleepingHuman;  
     }
-    
+
     public void StoppingSpawner()
     {
         StopCoroutine(GhostSpawningRoutine); 
@@ -51,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
         while (true)
         {
             _timer += Time.deltaTime; 
-            if (_timer >= spawnTimer)
+            if (_timer >= GlobalVariableSettings.Instance.enemySpawnCooldown)
             {
                 SpawnEnemyAtRandomPosition();
                 _timer = 0; 
@@ -66,7 +62,7 @@ public class EnemySpawner : MonoBehaviour
         //Debug.Log("Random Number: "+ randomNumber);
         GameObject enemy = Instantiate(_enemyPrefab, _spawnPoints[randomNumber]);
         //Debug.Log("Spawned Enemy: " + enemy);
-        enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference, enemySpeed, enemyDamage, enemyMoveSpeedReductor);
+        enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference, GlobalVariableSettings.Instance.enemySpeed, GlobalVariableSettings.Instance.enemyDamage, GlobalVariableSettings.Instance.enemyMoveSpeedReductor);
         _enemies.Add(enemy);
     }
 }
