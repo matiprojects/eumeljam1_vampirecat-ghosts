@@ -35,6 +35,8 @@ public class HumanLogic : MonoBehaviour, IInteractable
             Debug.Log("Burst TO DEATH");
         else
             Debug.Log("BLOOOD");
+        
+        GameManager.Instance.ChangeGameState(GameState.GameOver);
     }
 
     public void ChangeHealthValue(int value)

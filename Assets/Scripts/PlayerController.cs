@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     public PlayerNeeds _playerNeeds; 
     public Animator _animator;
     
-    private PlayerControllerInput _input;
+    private InputController _input;
     private bool zoomieActivated = false;
     private float zoomieTimer = 0;
     private float currentMovementSpeed; 
@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     {
         _playerNeeds = GetComponent<PlayerNeeds>(); 
         _animator = GetComponent<Animator>();
-        _input = GetComponent<PlayerControllerInput>(); 
+        _input = GetComponent<InputController>(); 
         _rigidbody =  GetComponent<Rigidbody>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
@@ -42,7 +42,7 @@ public class PlayerController : MonoBehaviour
     {
         currentMovementSpeed = GlobalVariableSettings.Instance.playerMovementSpeed; 
     }
-
+    
     private void FixedUpdate()
     {
         if (_stopMovement)
@@ -88,11 +88,18 @@ public class PlayerController : MonoBehaviour
                 target.Interact(this);
             }
         }
-      
     }
 
     private void Update()
     {
+        if (_input._menuOpen)
+        {
+            if(!GameUI.Instance.isOpen)
+                GameManager.Instance.SetPauseMenu(true);
+            else 
+                GameManager.Instance.SetPauseMenu(false);
+        }
+        
         if (zoomieActivated)
         {
             zoomieTimer += Time.deltaTime;
