@@ -7,7 +7,8 @@ public class HumanLogic : MonoBehaviour, IInteractable
 {
     public event Action OnHumanAwakening;
     public event Action OnHumanSleeping;
-    public SplineContainer _spline; 
+    public SplineContainer _toiletSpline; 
+    public SplineContainer _computerSpline; 
     
     public int _humanHealth = 500;
     public bool isBeingGhosted = false;
@@ -15,7 +16,10 @@ public class HumanLogic : MonoBehaviour, IInteractable
     public bool isMoving = false;
     private bool _canBeInteractedWith = true;
     private Animator _animator; 
-    SpriteRenderer _spriteRenderer; 
+    SpriteRenderer _spriteRenderer;
+
+    private int wakingUpCounter = 2;
+    private int disturbedCounter = 0; 
     
     public Vector3 InteractionPosition { get { return GetComponent<InteractableObject>().InteractionPosition; } }
     public Vector3 ResetPosition { get { return GetComponent<InteractableObject>().ResetPosition; } }
@@ -32,10 +36,22 @@ public class HumanLogic : MonoBehaviour, IInteractable
     public void Dying()
     {
         if (isBeingGhosted)
+        {
             Debug.Log("Burst TO DEATH");
+            GameManager.Instance._gameOverMethod = GameOverMethods.ByGhost; 
+        }
         else
+        {
             Debug.Log("BLOOOD");
+            GameManager.Instance._gameOverMethod = GameOverMethods.ByCat; 
+        }
         
+        GameManager.Instance.ChangeGameState(GameState.GameOver);
+    }
+
+    public void MadAtCat()
+    {
+        GameManager.Instance._gameOverMethod = GameOverMethods.ByDestroy; 
         GameManager.Instance.ChangeGameState(GameState.GameOver);
     }
 
@@ -78,19 +94,19 @@ public class HumanLogic : MonoBehaviour, IInteractable
     {
         isMoving = true; 
         int currentKnot = 0;
-        if (_spline.Spline[0].Position.x > transform.position.x)
+        if (_toiletSpline.Spline[0].Position.x > transform.position.x)
             _spriteRenderer.flipX = true;
         else
             _spriteRenderer.flipX = false;
         
-        while (currentKnot <= _spline.Spline.Count - 1)
+        while (currentKnot <= _toiletSpline.Spline.Count - 1)
         {
-            transform.position = Vector3.MoveTowards(transform.position, _spline.Spline[currentKnot].Position, GlobalVariableSettings.Instance.humanMoveSpeed * Time.deltaTime);
-            if (Vector3.Distance(transform.position, _spline.Spline[currentKnot].Position) < 0.1f)
+            transform.position = Vector3.MoveTowards(transform.position, _toiletSpline.Spline[currentKnot].Position, GlobalVariableSettings.Instance.humanMoveSpeed * Time.deltaTime);
+            if (Vector3.Distance(transform.position, _toiletSpline.Spline[currentKnot].Position) < 0.1f)
             {
-                transform.position = _spline.Spline[currentKnot].Position;
+                transform.position = _toiletSpline.Spline[currentKnot].Position;
                 currentKnot++; 
-                if (_spline.Spline[0].Position.x > transform.position.x)
+                if (_toiletSpline.Spline[0].Position.x > transform.position.x)
                     _spriteRenderer.flipX = true;
                 else
                     _spriteRenderer.flipX = false;
@@ -121,8 +137,10 @@ public class HumanLogic : MonoBehaviour, IInteractable
         playerNeeds.ChangeBladderValue(playerNeeds.BladderDamage);
         yield return new WaitForSeconds(InteractionDuration);
         _canBeInteractedWith = true;
-        
-        IsAwakening(); 
+
+        disturbedCounter++; 
+        if(disturbedCounter >= wakingUpCounter)
+            IsAwakening(); 
         yield return null; 
     }
 

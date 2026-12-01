@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 public class PlayerNeeds : MonoBehaviour
@@ -33,12 +34,13 @@ public class PlayerNeeds : MonoBehaviour
 
     private void Update()
     {
+        /*
         _timer_satiety += Time.deltaTime;
         if (_timer_satiety > _loosingSatietyTime)
         {
             ChangeSatietyValue(-_standardLoosingValue);
             _timer_satiety = 0; 
-        }
+        }*/
         
         _timer_bladder += Time.deltaTime;
         if (_timer_bladder > _gainingBladderTime)
@@ -51,8 +53,8 @@ public class PlayerNeeds : MonoBehaviour
     public void ChangeSatietyValue(int valueChange)
     {
         SatietyValue += valueChange;
-        if (SatietyValue > _maxSliderValue)
-            SatietyValue = _maxSliderValue; 
+        SatietyValue = Mathf.Clamp(SatietyValue, 0, _maxSliderValue); 
+        Debug.Log("SatietyValue is " + SatietyValue +" by Change of " +valueChange);
         _satietySlider.value = SatietyValue;
     }
    

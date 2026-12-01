@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: toilet
+  m_Name: propMaterial
   m_Shader: {fileID: -6465566751694194690, guid: e38eb13caf510b842a466124ae0fe901, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

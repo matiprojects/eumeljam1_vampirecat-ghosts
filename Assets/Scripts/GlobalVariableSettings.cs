@@ -16,6 +16,7 @@ public class GlobalVariableSettings : MonoBehaviour
     public float playerMovementSpeed = 35;  
     public float playerMaxMovementSpeed = 45;
     public float playerZoomieDuration = 3;
+    public float playerZoomieCooldown = 10;
 
     public float humanMoveSpeed = 10; 
     

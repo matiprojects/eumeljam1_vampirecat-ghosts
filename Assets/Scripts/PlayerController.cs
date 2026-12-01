@@ -11,7 +11,8 @@ public class PlayerController : MonoBehaviour
     
     private InputController _input;
     private bool zoomieActivated = false;
-    private float zoomieTimer = 0;
+    private float zoomieDurationTimer = 0;
+    private float zoomieCooldownTimer = 0;
     private float currentMovementSpeed; 
     
     public enum AnimationBool
@@ -60,7 +61,19 @@ public class PlayerController : MonoBehaviour
             _spriteRenderer.flipX = true;
         else if (_rigidbody.linearVelocity.x < 0)
             _spriteRenderer.flipX = false;
+    }
 
+    
+    private void Update()
+    {
+        if (_input._menuOpen)
+        {
+            if(!GameUI.Instance.isOpen)
+                GameManager.Instance.SetPauseMenu(true);
+            else 
+                GameManager.Instance.SetPauseMenu(false);
+        }
+     
         // Deletes all destroyed GameObject
         for(int i = overlappingObjects.Count - 1; i >= 0; i--)
         {
@@ -70,6 +83,7 @@ public class PlayerController : MonoBehaviour
                 overlappingObjects.RemoveAt(i); 
             }
         }
+        
         //Debug.Log("Count of overlapping Interactables: " + overlappingObjects.Count);
         if (_input._interact)
         {
@@ -88,28 +102,28 @@ public class PlayerController : MonoBehaviour
                 target.Interact(this);
             }
         }
-    }
 
-    private void Update()
-    {
-        if (_input._menuOpen)
+        if (_input._zoomieActive && zoomieCooldownTimer >= GlobalVariableSettings.Instance.playerZoomieCooldown)
         {
-            if(!GameUI.Instance.isOpen)
-                GameManager.Instance.SetPauseMenu(true);
-            else 
-                GameManager.Instance.SetPauseMenu(false);
+            Debug.Log("Zoomie activated!");
+            zoomieActivated = true; 
+            zoomieCooldownTimer = 0; 
+            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed; 
+            GameManager.Instance.zoomieCount++;
         }
         
         if (zoomieActivated)
         {
-            zoomieTimer += Time.deltaTime;
-            if (zoomieTimer >= GlobalVariableSettings.Instance.playerZoomieDuration)
+            zoomieDurationTimer += Time.deltaTime;
+            if (zoomieDurationTimer >= GlobalVariableSettings.Instance.playerZoomieDuration)
             {
                 currentMovementSpeed = GlobalVariableSettings.Instance.playerMovementSpeed;
-                zoomieTimer = 0;
+                zoomieDurationTimer = 0;
                 zoomieActivated = false;
             }
         }
+        else 
+            zoomieCooldownTimer += Time.deltaTime;
     }
 
     private void ResetMovement()
@@ -161,13 +175,6 @@ public class PlayerController : MonoBehaviour
         }
         transform.position = resetPosition;
         _stopMovement = false;
-
-        if (animationBool == AnimationBool.drinking)
-        {
-            zoomieActivated = true; 
-            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed; 
-        }
-         
     }
 
     public string GetAnimationBool(AnimationBool animationBool)

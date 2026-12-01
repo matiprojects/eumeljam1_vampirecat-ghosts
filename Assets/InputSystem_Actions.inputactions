@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Ability",
+                    "type": "Button",
+                    "id": "775f2d37-b37b-41f2-b2e4-6e7a83d0321a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Menu",
                     "type": "Button",
                     "id": "1ff3da16-7552-4684-a93d-c00c67fe8e9c",
@@ -194,12 +204,23 @@
                 },
                 {
                     "name": "",
-                    "id": "902ae8ec-6c4c-4157-b170-62a3d71e52b2",
+                    "id": "21da8abc-d38c-41af-8448-5e18a4ddfdfc",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Ability",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9473de68-0cf3-46bf-9979-c3135198252c",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Interact",
+                    "action": "Ability",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

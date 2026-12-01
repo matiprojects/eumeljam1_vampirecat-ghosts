@@ -97,7 +97,7 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         if (!_targetReached)
         {
             _canBeInteractedWith = false;
-            StartCoroutine(StrokeByEnemy(playerController));
+            StartCoroutine(StrokingCat(playerController));
         }
     }
 
@@ -117,9 +117,10 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         Destroy(gameObject);
     }
 
-    public IEnumerator StrokeByEnemy(PlayerController playerController)
+    public IEnumerator StrokingCat(PlayerController playerController)
     {
-        _isStroking = true; 
+        _isStroking = true;
+        GameManager.Instance.caressedByGhost++;
         _animator.SetBool("stroking", true);
 
         Vector3 targetLocation = new Vector3(playerController.transform.position.x, transform.position.y, playerController.transform.position.z) - _enemyOffsetStroking;
