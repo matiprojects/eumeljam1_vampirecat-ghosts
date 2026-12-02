@@ -9,11 +9,13 @@ public class StartingScreen : MonoBehaviour
     [SerializeField] private Sprite catNormal; 
     [SerializeField] private Sprite catMouthOpen;
     
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip click; 
     private bool currentAnimationRunning = false; 
     
     public void ChangeToGameplayScene()
     {
-        SceneManager.LoadScene(1); 
+        SceneManager.LoadScene("GameScene");
     }
     
     public void QuitGame()
@@ -30,4 +32,5 @@ public class StartingScreen : MonoBehaviour
     {
         catReference.sprite = catMouthOpen; 
     }
+    
 }

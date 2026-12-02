@@ -11,8 +11,8 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     [NonSerialized] public bool _isStroking = false;
     
     private float _moveSpeedReductor = 0.1f;
-    private int _attackDamage; 
-    private float _moveSpeed;
+    private int _currentAttackDamage; 
+    private float _currentMoveSpeed;
     
     private HumanLogic _humanLogic; 
     private SpriteRenderer _spriteRenderer;
@@ -26,23 +26,24 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     public int Priority { get { return GetComponent<InteractableObject>().Priority; } }
     public float InteractionDuration { get { return GetComponent<InteractableObject>().InteractionDuration; } }
 
-    public bool CanBeInteractedWith { get { return _canBeInteractedWith; } } 
+    public bool CanBeInteractedWith { get { return _canBeInteractedWith; }
+    } 
     
     // Initiates by Spawn from EnemySpawner
     public void InitEnemy(GameObject humanReference, float speed, int damage, float moveSpeedReductor)
     {
         MoveToObject = humanReference; 
         _humanLogic = humanReference.GetComponent<HumanLogic>();
-        _moveSpeed = speed;
-        _attackDamage = damage;
+        _currentMoveSpeed = speed;
+        _currentAttackDamage = damage;
         _moveSpeedReductor = moveSpeedReductor;
-        _canBeInteractedWith = true; 
-        _humanLogic.OnHumanAwakening += ReactToAwakeningHuman;
+        _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(true);
+        _humanLogic.OnHumanToiletWalk += ReactToToiletWalkHuman;
     }
 
     private void OnDisable()
     {
-        _humanLogic.OnHumanAwakening -= ReactToAwakeningHuman;
+        _humanLogic.OnHumanToiletWalk -= ReactToToiletWalkHuman;
     }
 
     private void Awake()
@@ -51,19 +52,25 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         _animator = GetComponentInChildren<Animator>();
     }
 
+    private void Start()
+    {
+        _currentMoveSpeed = GlobalVariableSettings.Instance.enemySpeed; 
+        _moveSpeedReductor = GlobalVariableSettings.Instance.enemyMoveSpeedReductor; 
+    }
+
     void Update()
     {
         if (_targetReached || _isStroking)
             return;
 
-        if(_moveSpeed > _minMoveSpeed)
-            _moveSpeed -= _moveSpeedReductor; 
+        if(_currentMoveSpeed > _minMoveSpeed)
+            _currentMoveSpeed -= _moveSpeedReductor; 
         
         Vector3 targetLocation = new Vector3(MoveToObject.transform.position.x, transform.position.y,
             MoveToObject.transform.position.z);
         if (Vector3.Distance(transform.position, targetLocation) >= 0.1f)
         {
-            transform.position = Vector3.MoveTowards(transform.position, new Vector3(MoveToObject.transform.position.x, transform.position.y, MoveToObject.transform.position.z), _moveSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, new Vector3(MoveToObject.transform.position.x, transform.position.y, MoveToObject.transform.position.z), _currentMoveSpeed * Time.deltaTime);
         }
         else
         {
@@ -75,11 +82,24 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         else
             _spriteRenderer.flipX = true; 
     }
+
+    public void GetInvisible()
+    {
+        _currentMoveSpeed = GlobalVariableSettings.Instance.enemyReducedSpeed; 
+        if(_spriteRenderer != null)
+            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.b, _spriteRenderer.color.g, 0.3f); 
+    }
     
+    public void GetVisible()
+    {
+        _currentMoveSpeed = GlobalVariableSettings.Instance.enemySpeed; 
+        if(_spriteRenderer != null)
+            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.b, _spriteRenderer.color.g, 1f); 
+    }
 
     private void TargetReached()
     {
-        _canBeInteractedWith = false; 
+        _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false); 
         _targetReached = true; 
         StartCoroutine(AttackRoutine()); 
     }
@@ -89,8 +109,8 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         GetComponent<SphereCollider>().enabled = false; 
         _animator.SetBool("reachedHuman", true);
         _humanLogic.BeingGhosted(true); 
-        _humanLogic.ChangeHealthValue(-_attackDamage);
         yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyAttackDuration); 
+        _humanLogic.ChangeHealthValue(-_currentAttackDamage);
         _humanLogic.BeingGhosted(false); 
         Destroy(gameObject); 
     }
@@ -100,16 +120,16 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     {
         if (!_targetReached)
         {
-            _canBeInteractedWith = false;
+            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false);
             StartCoroutine(StrokingCat(playerController));
         }
     }
 
-    private void ReactToAwakeningHuman()
+    private void ReactToToiletWalkHuman()
     {
         if (!_targetReached)
         {
-            _canBeInteractedWith = false; 
+            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false); 
             StartCoroutine(IsDisappearing()); 
         }
     }

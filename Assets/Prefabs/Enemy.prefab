@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 1666457603782456290}
   - component: {fileID: 2263128201942771735}
   - component: {fileID: 1085012182083245501}
+  - component: {fileID: 2253985366184204046}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -139,6 +140,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   _interactPosition: {fileID: 7670171591598014154}
   _resetPosition: {fileID: 7670171591598014154}
+  _canBeInteractedWith: 0
+--- !u!114 &2253985366184204046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483011842922173798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5a4ce1ec22c22a4c8f1e1ff60b8077a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightOutlines
 --- !u!1 &1109634347047245792
 GameObject:
   m_ObjectHideFlags: 0

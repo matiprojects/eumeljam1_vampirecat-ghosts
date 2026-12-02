@@ -11,18 +11,20 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] Transform[] _spawnPoints;
     private Coroutine GhostSpawningRoutine; 
     
-    public List<GameObject> _enemies; 
+    public List<EnemyBehavior> _enemies; 
 
     private void OnEnable()
     {
-        _humanReference.GetComponent<HumanLogic>().OnHumanAwakening += ReactToAwakeningHuman;   
+        _humanReference.GetComponent<HumanLogic>().OnHumanToiletWalk += ReactToToiletWalkHuman;   
         _humanReference.GetComponent<HumanLogic>().OnHumanSleeping += ReactToSleepingHuman;   
+        _humanReference.GetComponent<HumanLogic>().OnHumanIsAwakening += ReactToHumanAwakening;   
     }
 
     private void OnDisable()
     {
-        _humanReference.GetComponent<HumanLogic>().OnHumanAwakening -= ReactToAwakeningHuman;   
+        _humanReference.GetComponent<HumanLogic>().OnHumanToiletWalk -= ReactToToiletWalkHuman;   
         _humanReference.GetComponent<HumanLogic>().OnHumanSleeping -= ReactToSleepingHuman;  
+        _humanReference.GetComponent<HumanLogic>().OnHumanIsAwakening -= ReactToHumanAwakening;  
     }
 
     public void StoppingSpawner()
@@ -30,16 +32,34 @@ public class EnemySpawner : MonoBehaviour
         StopCoroutine(GhostSpawningRoutine); 
     }
 
-    private void ReactToAwakeningHuman()
+    private void ReactToToiletWalkHuman()
+    {
+        foreach (var enemy in _enemies)
+        {
+            enemy.GetInvisible(); 
+        }
+    }
+
+    private void ReactToHumanAwakening()
     {
         StopCoroutine(GhostSpawningRoutine);
+        foreach (var enemy in _enemies)
+        {
+            enemy.IsDisappearing();
+        }
     }
     
     private void ReactToSleepingHuman()
     {
+        foreach (var enemy in _enemies)
+        {
+            enemy.GetVisible(); 
+        }
         if(GhostSpawningRoutine == null)
             GhostSpawningRoutine = StartCoroutine(SpawnRoutine()); 
     }
+    
+    
     
     private IEnumerator SpawnRoutine()
     {
@@ -63,6 +83,6 @@ public class EnemySpawner : MonoBehaviour
         GameObject enemy = Instantiate(_enemyPrefab, _spawnPoints[randomNumber]);
         //Debug.Log("Spawned Enemy: " + enemy);
         enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference, GlobalVariableSettings.Instance.enemySpeed, GlobalVariableSettings.Instance.enemyDamage, GlobalVariableSettings.Instance.enemyMoveSpeedReductor);
-        _enemies.Add(enemy);
+        _enemies.Add(enemy.GetComponent<EnemyBehavior>());
     }
 }

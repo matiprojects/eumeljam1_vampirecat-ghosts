@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
-using System.Globalization;
 using EasyTextEffects;
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public enum GameState
 {
@@ -38,11 +38,13 @@ public class GameManager : MonoBehaviour
     public Color[] DayColors;
     public String[] colorShaderNames;
     
+    public int outlineThickness = 20; 
     // Gameplay Variables 
     public int survivedNightCount = 0;
     public int strokeByGhost = 0;
     public int destroyedStuff = 0;
-    public int zoomieCount = 0; 
+    public int zoomieCount = 0;
+
     
     private void Awake()
     {
@@ -50,11 +52,14 @@ public class GameManager : MonoBehaviour
             Instance = this; 
         else
             Destroy(this);
+    }
 
+    private void Start()
+    {
         _lastGameState = GameState.Starting; 
         ChangeGameState(GameState.Starting);
     }
-    
+
     public void SetPauseMenu(bool pause)
     {
         if (pause)
@@ -84,13 +89,18 @@ public class GameManager : MonoBehaviour
                 survivedNightCount = 0;
                 break; 
             case GameState.AttackGameplay:
+                AudioManager.Instance.PlayMusic(AudioManager.Instance.ghostAttackBGMusic);
                 StartCoroutine(StartingNightRoutine());
                 break; 
             case GameState.GameOver:
                 GameUI.Instance.SetGameOverScreen(true);
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOver);
                 Time.timeScale = 0;
                 break;
             case GameState.Daypause:
+                AudioManager.Instance.PlayMusic(AudioManager.Instance.dayBGMusic);
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.itsDay);
+                StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("Good Morning!", true));
                 StartingColorChange(DayColors);
                 survivedNightCount++;
                 GameUI.Instance.UpdateDayCounter();
@@ -106,8 +116,9 @@ public class GameManager : MonoBehaviour
         {
             currentNightTime += Time.deltaTime; 
             GameUI.Instance.ChangeDayTimeSliderValue((currentNightTime / nightDuration) * 100);
-            if (currentNightTime >= currentNightTime)
+            if (currentNightTime >= nightDuration)
             {
+                Debug.Log("Daypause");
                 currentNightTime = 0; 
                 ChangeGameState(GameState.Daypause);
             }
@@ -118,18 +129,19 @@ public class GameManager : MonoBehaviour
     private IEnumerator StartingNightRoutine()
     {
         StartingColorChange(NightColors);
-        _phasenInfoTextEffect.gameObject.SetActive(true);
-        yield return new WaitForSeconds(3f);
+
+        yield return GameUI.Instance.ShowingDayCycleTextRoutine("GEISTERSTUNDE", false);
         _phasenInfoTextEffect.gameObject.SetActive(false);
         
         yield return new WaitForSeconds(nightDuration);
         _enemySpawner.StoppingSpawner();
-       
     }
+    
     private void StartingColorChange(Color[] colors)
     {
         for(int i = 0; i < colors.Length; i++)
             StartCoroutine(ColorChange(colorShaderNames[i], colors[i]));
+        VignetteDamageEffect.Instance.DayTimeVignetteIntensity();
     }
     
 

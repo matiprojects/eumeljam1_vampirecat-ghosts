@@ -97,6 +97,7 @@ Material:
     m_Floats:
     - _Glossiness: 0.5
     - _Metallic: 0
+    - _OutlineHighlightThickness: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
@@ -105,6 +106,7 @@ Material:
     - _bodyColor: {r: 0.4528302, g: 0.39114147, b: 0.36098257, a: 1}
     - _furColor: {r: 0.5471698, g: 0.31229973, b: 0.5418319, a: 1}
     - _highlightColor: {r: 0.6792453, g: 0.19544315, b: 0.19544315, a: 1}
+    - _highlightOutlineColor: {r: 1, g: 1, b: 1, a: 1}
     - _mouthColor: {r: 0.4811321, g: 0, b: 0, a: 1}
     - _otherColor: {r: 0.1981132, g: 0.124288, b: 0.124288, a: 1}
     - _outlineColor: {r: 0.23584908, g: 0.17911181, b: 0.18502192, a: 1}

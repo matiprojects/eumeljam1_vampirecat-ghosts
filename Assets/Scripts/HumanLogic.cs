@@ -1,22 +1,24 @@
 using System;
 using System.Collections;
-using System.Linq;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Splines;
 
 public class HumanLogic : MonoBehaviour, IInteractable
 {
-    public event Action OnHumanAwakening;
+    public event Action OnHumanToiletWalk;
+    public event Action OnHumanIsAwakening;
     public event Action OnHumanSleeping;
+    
     public SplineContainer _toiletSpline; 
     public SplineContainer _computerSpline; 
     
     public bool isBeingGhosted = false;
     public bool isAwake = true;
     public bool isMoving = false;
-    public bool reachedDestination = false; 
+    private bool _canStartDay = true; 
     public bool _isAtComputer = true;
-    [SerializeField] private Transform _bedPosition; 
+    [SerializeField] private Transform _bedPosition;
     
     private bool _canBeInteractedWith = true;
     private Animator _animator; 
@@ -35,6 +37,8 @@ public class HumanLogic : MonoBehaviour, IInteractable
     {
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _animator = GetComponent<Animator>(); 
+        
+        _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(true); 
     }
 
     private void OnEnable()
@@ -47,68 +51,49 @@ public class HumanLogic : MonoBehaviour, IInteractable
         GameManager.Instance.OnEndNight -= StartANewDay; 
     }
 
-    public void ChangeHealthValue(int value)
+
+    public void StartANewDay()
     {
-        GlobalVariableSettings.Instance.humanHealth += value;
-        if (GlobalVariableSettings.Instance.humanHealth <= 0)
-        {
-            GlobalVariableSettings.Instance.humanHealth = 0; 
-            Dying();
-        }
+        _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false); 
+        isAwake = true;
+        _animator.SetBool("isSleeping", false); 
+        
+        StopAllCoroutines();
+        OnHumanIsAwakening?.Invoke();
+        isMoving = false;
+        disturbedCounter = 0;
+        GlobalVariableSettings.Instance.humanHealth = GlobalVariableSettings.Instance.humanMaxHealth;
+        _isAtComputer = true;
+        StartCoroutine(MoveAlongSplineRoutine(_computerSpline.Spline, false, true, true));
     }
 
-    public void IsAwakening()
+   
+    public void IsGoingToToilet()
     {
         if (!isAwake)
         {
-            _canBeInteractedWith = false; 
+            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false); 
             isAwake = true;
             _animator.SetBool("isSleeping", false); 
-            OnHumanAwakening?.Invoke();
+            OnHumanToiletWalk?.Invoke();
         }
     }
 
+    private IEnumerator GoToSleepRoutine()
+    {
+        yield return StartCoroutine(MoveAlongSplineRoutine(_computerSpline.Spline, false, false, false));
+        
+        _isAtComputer = false;
+        GameManager.Instance.ChangeGameState(GameState.AttackGameplay);
+        isAwake = false; 
+        IsSleeping();
+    }
+    
     public void IsSleeping()
     {
         _animator.SetBool("isSleeping", true);
         StartCoroutine(MoveToPosition(_bedPosition.position));
         OnHumanSleeping?.Invoke();
-    }
-
-    
-    public void StartANewDay()
-    {
-        IsAwakening();
-        MoveToNextSplineKnot(_computerSpline.Spline, false, false);
-    }
-    
-    private void Update()
-    {
-        // Of reached destination when being at pc, start the AttackGameplay
-        if (reachedDestination)
-        {
-            reachedDestination = false; 
-            if (isAwake)
-            {
-                if(_isAtComputer)
-                {
-                    _isAtComputer = false;
-                    GameManager.Instance.ChangeGameState(GameState.AttackGameplay);
-                }
-                
-                isAwake = false; 
-                IsSleeping();
-            }
-            else
-            {
-                _isAtComputer = true;
-            }
-        }
-
-        if (isAwake && !isMoving && !_isAtComputer)
-        {
-            StartCoroutine(MoveToNextSplineKnot(_toiletSpline.Spline, true, false));
-        }
     }
 
     private IEnumerator MoveToPosition(Vector3 targetPosition)
@@ -128,76 +113,68 @@ public class HumanLogic : MonoBehaviour, IInteractable
         }
         _animator.SetBool("isWalking", false);
     }
+
+
     
-    private IEnumerator MoveToNextSplineKnot(Spline spline, bool backAndForth, bool reverse)
+    private IEnumerator MoveAlongSplineRoutine(Spline spline, bool backAndForth, bool reverse, bool fromNearest)
     {
         _animator.SetBool("isWalking", true);
-        Spline currentSpline = spline; 
+        isMoving = true;
+        int currentKnot = 0;
+        int stepDirection = 1;
+
+        int maxCount = spline.Count;
         
         if (reverse)
-            currentSpline.Reverse(); 
-        
-        isMoving = true; 
-        int currentKnot = 0;
-        if (currentSpline[0].Position.x > transform.position.x)
-            _spriteRenderer.flipX = true;
-        else
-            _spriteRenderer.flipX = false;
-        
-        while (currentKnot < currentSpline.Count)
         {
-            transform.position = Vector3.MoveTowards(transform.position, currentSpline[currentKnot].Position, GlobalVariableSettings.Instance.humanMoveSpeed * Time.deltaTime);
-            if (Vector3.Distance(transform.position, currentSpline[currentKnot].Position) < 0.1f)
-            {
-                transform.position = currentSpline[currentKnot].Position;
-                
-                currentKnot++;
-                if (currentKnot < currentSpline.Count)
-                {
-                    if (currentSpline[currentKnot].Position.x > transform.position.x)
-                        _spriteRenderer.flipX = true;
-                    else
-                        _spriteRenderer.flipX = false;
-                }
-            }
-                
-            yield return null; 
+            stepDirection = -1;
+            currentKnot = maxCount - 1; 
         }
+
+        if (fromNearest)
+            currentKnot = GetNearestKnot(spline); 
+        
+        yield return StartCoroutine(MoveTowardsKnot(currentKnot, stepDirection, maxCount, spline));
         
         if (backAndForth)
         {
             _animator.SetBool("isWalking", false);
-            _spriteRenderer.flipX = false; // Hardcoded
-            // Sound Toilettenspülung 
+            _spriteRenderer.flipX = false; 
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.pupsi);
             yield return new WaitForSeconds(3f); 
             _animator.SetBool("isWalking", true);
-            
-            currentKnot = currentSpline.Count - 1; 
-            while (currentKnot >= 0)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, currentSpline[currentKnot].Position, GlobalVariableSettings.Instance.humanMoveSpeed * Time.deltaTime);
-                if (Vector3.Distance(transform.position, spline[currentKnot].Position) < 0.1f)
-                {
-                    transform.position = currentSpline[currentKnot].Position;
-                    
-                    currentKnot--;
-                    Debug.Log("CurrenKnot: " + currentKnot);
-                    if (currentKnot >= 0)
-                    {
-                        if (currentSpline[currentKnot].Position.x > transform.position.x)
-                            _spriteRenderer.flipX = true;
-                        else
-                            _spriteRenderer.flipX = false;
-                    }
-                }
-                yield return null; 
-            }
+            yield return StartCoroutine(MoveTowardsKnot(maxCount - 1, -stepDirection, maxCount, spline));
         }
-
-        _canBeInteractedWith = true;
-        reachedDestination = true; 
+        
+        _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(true);
         isMoving = false;
         _animator.SetBool("isWalking", false);
+ 
+    }
+    
+    private IEnumerator MoveTowardsKnot(int currentKnot, int stepDirection, int maxCount, Spline spline)
+    {
+        while (currentKnot < maxCount && currentKnot >= 0)
+        {
+            GameUI.Instance.SetDebugText("currentKnot: " + currentKnot);
+            
+            int nextKnot = Mathf.Clamp(currentKnot, 0, maxCount - 1); 
+            if (spline[nextKnot].Position.x > transform.position.x)
+                _spriteRenderer.flipX = true;
+            else
+                _spriteRenderer.flipX = false;
+            
+            transform.position = Vector3.MoveTowards(transform.position, spline[currentKnot].Position, GlobalVariableSettings.Instance.humanMoveSpeed * Time.deltaTime);
+            
+            if (Vector3.Distance(transform.position, spline[currentKnot].Position) < 0.1f)
+            {
+                transform.position = spline[currentKnot].Position;
+                currentKnot += stepDirection;
+                
+            }
+
+            yield return null;
+        }
     }
 
     
@@ -205,15 +182,41 @@ public class HumanLogic : MonoBehaviour, IInteractable
     {
         if (!isBeingGhosted && !isAwake)
         {
-            _canBeInteractedWith = false;
+            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false);
             StartCoroutine(DrinkBlood(playerController));
         }
 
         if (_isAtComputer && !isMoving)
         {
-            _canBeInteractedWith = false; 
-            StartCoroutine(MoveToNextSplineKnot(_computerSpline.Spline, false, true));
+            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false);
+            StartCoroutine(GoToSleepRoutine()); 
         }
+    }
+    
+
+    private int GetNearestKnot(Spline spline)
+    {
+        int nearest = 0;
+        float bestDistance = 0;
+        for (int i = 0; i < spline.Count; i++)
+        {
+            float dist = Vector3.Distance(transform.position, spline[i].Position);
+            if (dist < bestDistance)
+            {
+                bestDistance = dist;
+                nearest = i; 
+            }
+        }
+
+        return nearest; 
+    }
+    
+    private IEnumerator ToiletRoutine()
+    {
+        yield return StartCoroutine(MoveAlongSplineRoutine(_toiletSpline.Spline, true, false, false));
+        disturbedCounter = 0;
+        isAwake = false;
+        IsSleeping();
     }
     
     public IEnumerator DrinkBlood(PlayerController playerController)
@@ -222,22 +225,44 @@ public class HumanLogic : MonoBehaviour, IInteractable
         
         StartCoroutine(playerController.MoveToPosition(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.drinking)); 
  
-        ChangeHealthValue(-playerNeeds.EatingDamage);
         playerNeeds.ChangeSatietyValue(playerNeeds.EatingDamage);
         playerNeeds.ChangeBladderValue(playerNeeds.BladderDamage);
         yield return new WaitForSeconds(InteractionDuration);
+        ChangeHealthValue(-playerNeeds.EatingDamage);
         _canBeInteractedWith = true;
 
-        disturbedCounter++; 
-        if(disturbedCounter >= wakingUpCounter)
-            IsAwakening(); 
+        disturbedCounter++;
+        if (disturbedCounter >= wakingUpCounter)
+        {
+            IsGoingToToilet();
+            StartCoroutine(ToiletRoutine()); 
+        }
         yield return null; 
     }
 
+   
+    public void ChangeHealthValue(int value)
+    {
+        if (value < 0)
+        {
+            Debug.Log("GOT DAMAGE");
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.ghost);
+            CameraEffectManager.Instance.ShakeCamera(GetComponent<CinemachineImpulseSource>());
+            VignetteDamageEffect.Instance.ChangeVignetteIntensityByHumanHealth();
+        }
+        GlobalVariableSettings.Instance.humanHealth += value;
+        if (GlobalVariableSettings.Instance.humanHealth <= 0)
+        {
+            GlobalVariableSettings.Instance.humanHealth = 0; 
+            Dying();
+        }
+    }
+
+    
     public void BeingGhosted(bool active)
     {
         isBeingGhosted = active;
-        _canBeInteractedWith = !active;
+        _canBeInteractedWith =  GetComponent<InteractableObject>().CanBeInteractedWith(!active);
     }
     
     // Game Over
@@ -264,5 +289,10 @@ public class HumanLogic : MonoBehaviour, IInteractable
         GameManager.Instance._gameOverMethod = GameOverMethods.ByDestroy; 
         GameManager.Instance.ChangeGameState(GameState.GameOver);
         GameUI.Instance.individualGameOverText = "Böse, böse Katze!"; 
+    }
+
+    public void PlaySound()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.footSteps);
     }
 }

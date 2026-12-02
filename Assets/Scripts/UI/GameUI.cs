@@ -1,18 +1,25 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using EasyTextEffects;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
 {
     public static GameUI Instance;
-    public bool isOpen; 
+    public bool isOpen;
+     
     [SerializeField] private GameObject mainMenuElements;
     [SerializeField] private GameObject gameOverElements;
     [SerializeField] private TMP_Text gameOverStatistics;
     [SerializeField] private Slider daySlider;
     [SerializeField] private TMP_Text dayCounter;
     
+    [SerializeField] private TMP_Text debugText; 
+    [SerializeField] private TextEffect _phasenInfoTextEffect;
     [NonSerialized] public string individualGameOverText; 
     
     private void Awake()
@@ -37,6 +44,22 @@ public class GameUI : MonoBehaviour
         isOpen = false;
     }
 
+    public IEnumerator ShowingDayCycleTextRoutine(string newText, bool day)
+    {
+        AudioClip sound;
+        if (day)
+            sound = AudioManager.Instance.textBlendInNight;
+        else
+            sound = AudioManager.Instance.textBlendInDay;
+        
+            
+        AudioManager.Instance.PlaySFX(sound);
+        _phasenInfoTextEffect.GetComponent<TMP_Text>().text = newText; 
+        _phasenInfoTextEffect.gameObject.SetActive(true);
+        yield return new WaitForSeconds(3f); 
+        _phasenInfoTextEffect.gameObject.SetActive(false);
+    }
+    
     public void SetGameOverScreen(bool gameOver)
     {
         gameOverElements.gameObject.SetActive(gameOver); 
@@ -49,10 +72,14 @@ public class GameUI : MonoBehaviour
             $"Du hattest {GameManager.Instance.zoomieCount} Zoomies";
     }
 
+    public void SetDebugText(string text)
+    {
+        debugText.text = text; 
+    }
+    
     public void RestartGame()
     {
-        GameManager.Instance.ChangeGameState(GameState.Starting);
-        Instance.SetGameOverScreen(false);
+        SceneManager.LoadScene("GameScene");
     }
 
     public void ChangeDayTimeSliderValue(float valueChange)
@@ -62,6 +89,6 @@ public class GameUI : MonoBehaviour
 
     public void UpdateDayCounter()
     {
-        dayCounter.text = GameManager.Instance.survivedNightCount.ToString();
+        dayCounter.text = "Survived days: " + GameManager.Instance.survivedNightCount;
     }
 }

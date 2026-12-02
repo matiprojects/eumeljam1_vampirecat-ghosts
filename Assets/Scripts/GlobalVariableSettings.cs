@@ -9,6 +9,7 @@ public class GlobalVariableSettings : MonoBehaviour
     public float animationTransitionDuration;
     public float peeDuration; 
     public float eatingDuration;
+    public float cameraDamageShakeIntensity; 
     [Header("Enemy Animation")]
     public float enemyAttackDuration; 
     public float enemyStrokingDuration;
@@ -17,6 +18,7 @@ public class GlobalVariableSettings : MonoBehaviour
     [Header("Enemy values in General")]
     public int enemySpawnCooldown = 5; 
     public int enemySpeed = 10;
+    public int enemyReducedSpeed = 8;
     public int enemyDamage = 100;
     public float enemyMoveSpeedReductor = 0.1f; 
     [Header("Player")]
@@ -29,6 +31,7 @@ public class GlobalVariableSettings : MonoBehaviour
     //public int bladderValue = 50;
     [Header("Human")]
     public int humanHealth = 500;
+    public int humanMaxHealth = 500;
     public float humanMoveSpeed = 10; 
     
 

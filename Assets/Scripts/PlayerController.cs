@@ -98,6 +98,9 @@ public class PlayerController : MonoBehaviour
             if (target != null && target.CanBeInteractedWith)
             {
                 Debug.Log(target.CanBeInteractedWith); 
+                
+                if(target is Component comp && comp.TryGetComponent(out HighlightOutlines highlight))
+                    highlight.DectivateHighlight();
                 target.Interact(this);
             }
         }
@@ -136,12 +139,14 @@ public class PlayerController : MonoBehaviour
         if (!overlappingObjects.Contains(other.GetComponent<IInteractable>()))
         {
             overlappingObjects.Add(other.GetComponent<IInteractable>()); 
+            other.GetComponent<HighlightOutlines>()?.ActivateHighlight();
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
         overlappingObjects.Remove(other.GetComponent<IInteractable>()); 
+        other.GetComponent<HighlightOutlines>()?.DectivateHighlight();
     }
 
     public IEnumerator MoveToPosition(Vector3 resetPosition, Vector3 moveToPosition, float duration, AnimationBool animationBool)

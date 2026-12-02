@@ -5,6 +5,7 @@ public class InteractableObject : MonoBehaviour
 {
     [SerializeField] private Transform _interactPosition; 
     [SerializeField] private Transform _resetPosition;
+    public bool _canBeInteractedWith; 
     
     public Vector3 InteractionPosition
     {
@@ -20,6 +21,12 @@ public class InteractableObject : MonoBehaviour
         {
             return _resetPosition.position; 
         }
+    }
+
+    public bool CanBeInteractedWith(bool canBeInteractedWith)
+    {
+        _canBeInteractedWith = canBeInteractedWith; 
+        return _canBeInteractedWith; 
     }
 
     public int Priority
