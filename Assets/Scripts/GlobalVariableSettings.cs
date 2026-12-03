@@ -14,6 +14,7 @@ public class GlobalVariableSettings : MonoBehaviour
     public float enemyAttackDuration; 
     public float enemyStrokingDuration;
     public float enemyDyingDuration;
+    public float enemyQuicklyStrokingDuration;
     public float enemyDisappearingDuration;
     [Header("Enemy values in General")]
     public int enemySpawnCooldown = 5; 
@@ -26,9 +27,6 @@ public class GlobalVariableSettings : MonoBehaviour
     public float playerMaxMovementSpeed = 45;
     public float playerZoomieDuration = 3;
     public float playerZoomieCooldown = 10;
-    // Player Behavior 
-    //public int eatingDamage = 50; 
-    //public int bladderValue = 50;
     [Header("Human")]
     public int humanHealth = 500;
     public int humanMaxHealth = 500;

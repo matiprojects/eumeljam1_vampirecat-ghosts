@@ -1,11 +1,9 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 public class PlayerNeeds : MonoBehaviour
 {
-    public int SatietyValue = 100; 
+    public int SatietyValue = 0; 
     public int BladderValue = 0;
     
     public int EatingDamage = 50; 
@@ -28,7 +26,7 @@ public class PlayerNeeds : MonoBehaviour
 
     private void Start()
     {
-        _satietySlider.value = _maxSliderValue; 
+        _satietySlider.value = SatietyValue;
         _bladderSlider.value = 0; 
     }
 
@@ -40,21 +38,21 @@ public class PlayerNeeds : MonoBehaviour
         {
             ChangeSatietyValue(-_standardLoosingValue);
             _timer_satiety = 0; 
-        }*/
+        }
         
         _timer_bladder += Time.deltaTime;
         if (_timer_bladder > _gainingBladderTime)
         {
             ChangeBladderValue(_standardLoosingValue);
             _timer_bladder = 0; 
-        }
+        }*/
     }
     
     public void ChangeSatietyValue(int valueChange)
     {
         SatietyValue += valueChange;
         SatietyValue = Mathf.Clamp(SatietyValue, 0, _maxSliderValue); 
-        Debug.Log("SatietyValue is " + SatietyValue +" by Change of " +valueChange);
+        Debug.Log("SatietyValue is " + SatietyValue +" by Change of " + valueChange);
         _satietySlider.value = SatietyValue;
     }
    

@@ -959,7 +959,7 @@ Transform:
   m_GameObject: {fileID: 241852766}
   serializedVersion: 2
   m_LocalRotation: {x: 0.45758164, y: 0, z: 0, w: 0.88916767}
-  m_LocalPosition: {x: -5.7, y: 19.454672, z: -12.784761}
+  m_LocalPosition: {x: -5.7, y: 79.413994, z: -52.755707}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -992,7 +992,7 @@ MonoBehaviour:
     FieldOfView: 60
     OrthographicSize: 24
     NearClipPlane: 0.01
-    FarClipPlane: 100
+    FarClipPlane: 500
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -1032,7 +1032,7 @@ MonoBehaviour:
       Size: {x: 0.8, y: 0.8}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
+  TargetOffset: {x: 0, y: 60, z: -40}
   Damping: {x: 0, y: 0, z: 0}
   Lookahead:
     Enabled: 0
@@ -1126,7 +1126,8 @@ MonoBehaviour:
   cameraDamageShakeIntensity: 10
   enemyAttackDuration: 1
   enemyStrokingDuration: 2
-  enemyDyingDuration: 0.5
+  enemyDyingDuration: 1
+  enemyQuicklyStrokingDuration: 1
   enemyDisappearingDuration: 0.5
   enemySpawnCooldown: 5
   enemySpeed: 10
@@ -1416,7 +1417,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.01
-  far clip plane: 100
+  far clip plane: 500
   field of view: 60
   orthographic: 1
   orthographic size: 24
@@ -1443,8 +1444,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.45758155, y: 0.000000011911138, z: -0.0000000061296848, w: 0.88916767}
-  m_LocalPosition: {x: -5.7, y: 19.454672, z: -12.784761}
+  m_LocalRotation: {x: 0.45758164, y: 0, z: 0, w: 0.88916767}
+  m_LocalPosition: {x: -5.7, y: 79.413994, z: -52.755707}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1940,8 +1941,8 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.91
-  m_Range: 10
+  m_Intensity: 0.15
+  m_Range: 36.34
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -2002,13 +2003,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalRotation: {x: 0.29141167, y: -0.20009258, z: 0.06247326, w: 0.9333484}
+  m_LocalPosition: {x: -12.7, y: 44.2, z: -33.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1122756641}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 34.679, y: -24.2, z: 0}
 --- !u!114 &410087042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4195,6 +4196,12 @@ MonoBehaviour:
     overrideTagEffects: 0
   - triggerWhen: 0
     effect: {fileID: 11400000, guid: 842cf5bc3ada3a44bb43458bd775d600, type: 2}
+    onEffectCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+    overrideTagEffects: 1
+  - triggerWhen: 1
+    effect: {fileID: 11400000, guid: 7a760718b243c4c4d9167594bc08db33, type: 2}
     onEffectCompleted:
       m_PersistentCalls:
         m_Calls: []
@@ -8534,7 +8541,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -62.299988}
+  m_AnchoredPosition: {x: 0, y: -62.30005}
   m_SizeDelta: {x: 463.3, y: 41.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2013953016

@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
             case GameState.Daypause:
                 AudioManager.Instance.PlayMusic(AudioManager.Instance.dayBGMusic);
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.itsDay);
-                StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("Good Morning!", true));
+                StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("Good Morning!", true, false));
                 StartingColorChange(DayColors);
                 survivedNightCount++;
                 GameUI.Instance.UpdateDayCounter();
@@ -130,7 +130,7 @@ public class GameManager : MonoBehaviour
     {
         StartingColorChange(NightColors);
 
-        yield return GameUI.Instance.ShowingDayCycleTextRoutine("GEISTERSTUNDE", false);
+        yield return GameUI.Instance.ShowingDayCycleTextRoutine("GEISTERSTUNDE", false, false);
         _phasenInfoTextEffect.gameObject.SetActive(false);
         
         yield return new WaitForSeconds(nightDuration);

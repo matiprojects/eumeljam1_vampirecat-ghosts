@@ -10,10 +10,11 @@ public class PlayerController : MonoBehaviour
     public Animator _animator;
     
     private InputController _input;
-    private bool zoomieActivated = false;
+    public bool zoomieActivated = false;
     private float zoomieDurationTimer = 0;
     private float zoomieCooldownTimer = 0;
-    private float currentMovementSpeed; 
+    private float currentMovementSpeed;
+    private float lastEnemyDyingDuration = 0; 
     
     public enum AnimationBool
     {
@@ -108,9 +109,13 @@ public class PlayerController : MonoBehaviour
         if (_input._zoomieActive && zoomieCooldownTimer >= GlobalVariableSettings.Instance.playerZoomieCooldown)
         {
             Debug.Log("Zoomie activated!");
-            zoomieActivated = true; 
+            zoomieActivated = true;
+            StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("ZOOMIE", true, true));
             zoomieCooldownTimer = 0; 
-            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed; 
+            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed;
+            lastEnemyDyingDuration = GlobalVariableSettings.Instance.enemyDyingDuration; 
+            GlobalVariableSettings.Instance.enemyDyingDuration =
+                GlobalVariableSettings.Instance.enemyQuicklyStrokingDuration; 
             GameManager.Instance.zoomieCount++;
         }
         
@@ -120,6 +125,8 @@ public class PlayerController : MonoBehaviour
             if (zoomieDurationTimer >= GlobalVariableSettings.Instance.playerZoomieDuration)
             {
                 currentMovementSpeed = GlobalVariableSettings.Instance.playerMovementSpeed;
+                if(lastEnemyDyingDuration != 0)
+                    GlobalVariableSettings.Instance.enemyDyingDuration = lastEnemyDyingDuration; 
                 zoomieDurationTimer = 0;
                 zoomieActivated = false;
             }

@@ -159,14 +159,21 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
             transform.position = Vector3.Lerp(transform.position,  targetLocation, t);
             yield return null; 
         }
-        
-        StartCoroutine(playerController.MoveToPosition(playerController.transform.position, playerController.transform.position , InteractionDuration, PlayerController.AnimationBool.beingStroked));
-        
-        yield return new WaitForSeconds(InteractionDuration);
 
+        float currentStrokingDuration = 0;
+        if (playerController.zoomieActivated == true)
+            currentStrokingDuration = GlobalVariableSettings.Instance.enemyQuicklyStrokingDuration;
+        else
+            currentStrokingDuration = GlobalVariableSettings.Instance.enemyStrokingDuration; 
+        
+        yield return StartCoroutine(playerController.MoveToPosition(playerController.transform.position, playerController.transform.position , currentStrokingDuration, PlayerController.AnimationBool.beingStroked));
+        
         // Play Animation
         _animator.SetTrigger("dying");
-        yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyDyingDuration);
+    }
+
+    public void Destroying()
+    {
         Destroy(gameObject);
     }
 }

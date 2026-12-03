@@ -18,7 +18,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private Slider daySlider;
     [SerializeField] private TMP_Text dayCounter;
     
-    [SerializeField] private TMP_Text debugText; 
+    [SerializeField] private TMP_Text debugText;
     [SerializeField] private TextEffect _phasenInfoTextEffect;
     [NonSerialized] public string individualGameOverText; 
     
@@ -44,14 +44,18 @@ public class GameUI : MonoBehaviour
         isOpen = false;
     }
 
-    public IEnumerator ShowingDayCycleTextRoutine(string newText, bool day)
+    public IEnumerator ShowingDayCycleTextRoutine(string newText, bool day, bool zoomie)
     {
         AudioClip sound;
         if (day)
             sound = AudioManager.Instance.textBlendInNight;
         else
             sound = AudioManager.Instance.textBlendInDay;
-        
+
+        if (zoomie)
+            _phasenInfoTextEffect.globalEffects[1].overrideTagEffects = false; 
+        else
+            _phasenInfoTextEffect.globalEffects[1].overrideTagEffects = true; 
             
         AudioManager.Instance.PlaySFX(sound);
         _phasenInfoTextEffect.GetComponent<TMP_Text>().text = newText; 
