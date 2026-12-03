@@ -13,6 +13,8 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     private float _moveSpeedReductor = 0.1f;
     private int _currentAttackDamage; 
     private float _currentMoveSpeed;
+
+    private float _baseSpeed; 
     
     private HumanLogic _humanLogic; 
     private SpriteRenderer _spriteRenderer;
@@ -20,6 +22,7 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     private Vector3 _enemyOffsetStroking = new Vector3(5, 0, 0); 
     private bool _targetReached = false;
     private bool _canBeInteractedWith = true;
+    private EnemySpawner _enemySpawner;
     
     public Vector3 InteractionPosition { get { return GetComponent<InteractableObject>().InteractionPosition; } }
     public Vector3 ResetPosition { get { return GetComponent<InteractableObject>().ResetPosition; } }
@@ -30,11 +33,13 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     } 
     
     // Initiates by Spawn from EnemySpawner
-    public void InitEnemy(GameObject humanReference, float speed, int damage, float moveSpeedReductor)
+    public void InitEnemy(EnemySpawner enemySpawner, GameObject humanReference, float speed, int damage, float moveSpeedReductor)
     {
+        _enemySpawner = enemySpawner;
         MoveToObject = humanReference; 
         _humanLogic = humanReference.GetComponent<HumanLogic>();
-        _currentMoveSpeed = speed;
+        _baseSpeed = speed;
+        _currentMoveSpeed = _baseSpeed;
         _currentAttackDamage = damage;
         _moveSpeedReductor = moveSpeedReductor;
         _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(true);
@@ -52,19 +57,13 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         _animator = GetComponentInChildren<Animator>();
     }
 
-    private void Start()
-    {
-        _currentMoveSpeed = GlobalVariableSettings.Instance.enemySpeed; 
-        _moveSpeedReductor = GlobalVariableSettings.Instance.enemyMoveSpeedReductor; 
-    }
-
     void Update()
     {
         if (_targetReached || _isStroking)
             return;
 
         if(_currentMoveSpeed > _minMoveSpeed)
-            _currentMoveSpeed -= _moveSpeedReductor; 
+            _currentMoveSpeed -= _moveSpeedReductor * Time.deltaTime; 
         
         if(GameManager.Instance._gameState == GameState.Daypause)
             _animator.SetTrigger("dying");
@@ -80,24 +79,35 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
             TargetReached();
         }
 
-        if (transform.position.x < MoveToObject.transform.position.x)
-            _spriteRenderer.flipX = false;
-        else
-            _spriteRenderer.flipX = true; 
+        if (!_isStroking)
+        {
+            if (transform.position.x < MoveToObject.transform.position.x)
+                _spriteRenderer.flipX = false;
+            else
+                _spriteRenderer.flipX = true; 
+        }
     }
 
+    private void ChangeAlpha(float alpha)
+    {
+        Color color = _spriteRenderer.color;
+        color.a = alpha;
+        _spriteRenderer.color = color; 
+
+    }
+    
     public void GetInvisible()
     {
-        _currentMoveSpeed = GlobalVariableSettings.Instance.enemyReducedSpeed; 
-        if(_spriteRenderer != null)
-            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.b, _spriteRenderer.color.g, 0.3f); 
+        _currentMoveSpeed = GlobalVariableSettings.Instance.enemyReducedSpeed;
+        if (_spriteRenderer != null)
+            ChangeAlpha(0.3f); 
     }
     
     public void GetVisible()
     {
-        _currentMoveSpeed = GlobalVariableSettings.Instance.enemySpeed; 
+        _currentMoveSpeed = _baseSpeed; 
         if(_spriteRenderer != null)
-            _spriteRenderer.color = new Color(_spriteRenderer.color.r, _spriteRenderer.color.b, _spriteRenderer.color.g, 1f); 
+            ChangeAlpha(1); 
     }
 
     private void TargetReached()
@@ -115,13 +125,13 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyAttackDuration); 
         _humanLogic.ChangeHealthValue(-_currentAttackDamage);
         _humanLogic.BeingGhosted(false); 
-        Destroy(gameObject); 
+        _animator.SetTrigger("dying");
     }
 
     
     public void Interact(PlayerController playerController)
     {
-        if (!_targetReached)
+        if (!_targetReached && !_isStroking && _canBeInteractedWith)
         {
             _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false);
             StartCoroutine(StrokingCat(playerController));
@@ -132,16 +142,13 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
     {
         if (!_targetReached)
         {
-            _canBeInteractedWith = GetComponent<InteractableObject>().CanBeInteractedWith(false); 
-            StartCoroutine(IsDisappearing()); 
+            GetInvisible();
         }
     }
     
-    public IEnumerator IsDisappearing()
+    public void IsDisappearing()
     {
         _animator.SetTrigger("disappearing");
-        yield return new WaitForSeconds(GlobalVariableSettings.Instance.enemyDisappearingDuration);
-        Destroy(gameObject);
     }
 
     public IEnumerator StrokingCat(PlayerController playerController)
@@ -152,24 +159,28 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
 
         Vector3 targetLocation = new Vector3(playerController.transform.position.x, transform.position.y, playerController.transform.position.z) - _enemyOffsetStroking;
         if (playerController.transform.position.x - transform.position.x < 0)
-            _spriteRenderer.flipX = false; 
+            _spriteRenderer.flipX = false;
+        else
+            _spriteRenderer.flipX = true; 
         
         float transitionTimer = 0;
+        Vector3 startPosition = transform.position; 
         while (transitionTimer < GlobalVariableSettings.Instance.animationTransitionDuration)
         {
-            float t = transitionTimer / GlobalVariableSettings.Instance.animationTransitionDuration; 
             transitionTimer += Time.deltaTime; 
-            transform.position = Vector3.Lerp(transform.position,  targetLocation, t);
+            float t = transitionTimer / GlobalVariableSettings.Instance.animationTransitionDuration; 
+            transform.position = Vector3.Lerp(startPosition, targetLocation, t);
             yield return null; 
         }
-
+        transform.position = targetLocation; 
+        
         float currentStrokingDuration = 0;
         if (playerController.zoomieActivated == true)
             currentStrokingDuration = GlobalVariableSettings.Instance.enemyQuicklyStrokingDuration;
         else
             currentStrokingDuration = GlobalVariableSettings.Instance.enemyStrokingDuration; 
         
-        yield return StartCoroutine(playerController.MoveToPosition(playerController.transform.position, playerController.transform.position , currentStrokingDuration, PlayerController.AnimationBool.beingStroked));
+        yield return playerController.PlayInteraction(playerController.transform.position, playerController.transform.position, currentStrokingDuration, PlayerController.AnimationBool.beingStroked);
         
         // Play Animation
         _animator.SetTrigger("dying");
@@ -177,6 +188,16 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
 
     public void Destroying()
     {
-        Destroy(gameObject);
+        if(this != null)
+            Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (_targetReached && _humanLogic != null)
+            _humanLogic.BeingGhosted(false); 
+        
+        if(_enemySpawner != null)
+            _enemySpawner.RemoveFromList(this); 
     }
 }

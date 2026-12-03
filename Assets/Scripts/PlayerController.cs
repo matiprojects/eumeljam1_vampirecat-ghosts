@@ -194,6 +194,11 @@ public class PlayerController : MonoBehaviour
         transform.position = resetPosition;
         _stopMovement = false;
     }
+    
+    public Coroutine PlayInteraction(Vector3 resetPosition, Vector3 moveToPosition, float duration, AnimationBool animationBool)
+    {
+        return StartCoroutine(MoveToPosition(resetPosition, moveToPosition, duration, animationBool));
+    }
 
     public string GetAnimationBool(AnimationBool animationBool)
     {

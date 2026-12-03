@@ -16,7 +16,6 @@ public class HumanLogic : MonoBehaviour, IInteractable
     public bool isBeingGhosted = false;
     public bool isAwake = true;
     public bool isMoving = false;
-    private bool _canStartDay = true; 
     public bool _isAtComputer = true;
     [SerializeField] private Transform _bedPosition;
     
@@ -197,7 +196,7 @@ public class HumanLogic : MonoBehaviour, IInteractable
     private int GetNearestKnot(Spline spline)
     {
         int nearest = 0;
-        float bestDistance = 0;
+        float bestDistance = float.MaxValue;
         for (int i = 0; i < spline.Count; i++)
         {
             float dist = Vector3.Distance(transform.position, spline[i].Position);
@@ -228,7 +227,7 @@ public class HumanLogic : MonoBehaviour, IInteractable
         }
         else
         {
-            StartCoroutine(playerController.MoveToPosition(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.drinking)); 
+            playerController.PlayInteraction(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.drinking); 
      
             playerNeeds.ChangeSatietyValue(playerNeeds.EatingDamage);
             playerNeeds.ChangeBladderValue(playerNeeds.BladderDamage);

@@ -140,7 +140,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   _interactPosition: {fileID: 7670171591598014154}
   _resetPosition: {fileID: 7670171591598014154}
-  _canBeInteractedWith: 0
 --- !u!114 &2253985366184204046
 MonoBehaviour:
   m_ObjectHideFlags: 0

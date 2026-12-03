@@ -9,7 +9,6 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject _enemyPrefab; 
     [SerializeField] private GameObject _humanReference; 
     [SerializeField] Transform[] _spawnPoints;
-    private Coroutine GhostSpawningRoutine; 
     
     public List<EnemyBehavior> _enemies; 
 
@@ -29,9 +28,14 @@ public class EnemySpawner : MonoBehaviour
 
     public void StoppingSpawner()
     {
-        StopCoroutine(GhostSpawningRoutine); 
+        StopAllCoroutines();
     }
-
+    public void StartingSpawner()
+    {
+        StopAllCoroutines();
+        StartCoroutine(SpawnRoutine());
+    }
+    
     private void ReactToToiletWalkHuman()
     {
         foreach (var enemy in _enemies)
@@ -42,48 +46,59 @@ public class EnemySpawner : MonoBehaviour
 
     private void ReactToHumanAwakening()
     {
-        StopCoroutine(GhostSpawningRoutine);
+        StopAllCoroutines();
         foreach (var enemy in _enemies)
         {
-            StartCoroutine(enemy.IsDisappearing());
+            enemy.IsDisappearing();
         }
     }
     
     private void ReactToSleepingHuman()
     {
+        StopAllCoroutines();
         foreach (var enemy in _enemies)
         {
             enemy.GetVisible(); 
         }
-        if(GhostSpawningRoutine == null)
-            GhostSpawningRoutine = StartCoroutine(SpawnRoutine()); 
+        StartCoroutine(SpawnRoutine()); 
     }
-    
-    
+
+    public void RemoveFromList(EnemyBehavior enemy)
+    {
+        _enemies.Remove(enemy);
+    }
     
     private IEnumerator SpawnRoutine()
     {
         Debug.Log("SpawnRoutine is starting");
-        float _timer = 0; 
+        float _timer = 0;
+        float newCooldown = GetRandomCooldown(); 
+        
         while (true)
         {
             _timer += Time.deltaTime; 
-            if (_timer >= GlobalVariableSettings.Instance.enemySpawnCooldown)
+            if (_timer >= newCooldown)
             {
                 SpawnEnemyAtRandomPosition();
-                _timer = 0; 
+                _timer = 0;
+                newCooldown = GetRandomCooldown();
             }
             yield return null;
         }
     }
 
+    private float GetRandomCooldown()
+    {
+        float randomizedCooldown = GlobalVariableSettings.Instance.enemySpawnCooldown;
+        return randomizedCooldown * Random.Range(0.8f, 1.2f); 
+    }
+
     private void SpawnEnemyAtRandomPosition()
     {
         int randomNumber = Random.Range(0, _spawnPoints.Length);
-        //Debug.Log("Random Number: "+ randomNumber);
         GameObject enemy = Instantiate(_enemyPrefab, _spawnPoints[randomNumber]);
-        //Debug.Log("Spawned Enemy: " + enemy);
-        enemy.GetComponent<EnemyBehavior>().InitEnemy(_humanReference, GlobalVariableSettings.Instance.enemySpeed, GlobalVariableSettings.Instance.enemyDamage, GlobalVariableSettings.Instance.enemyMoveSpeedReductor);
+        float randomSpeed = GlobalVariableSettings.Instance.enemySpeed * Random.Range(0.8f, 1.2f);
+        enemy.GetComponent<EnemyBehavior>().InitEnemy(this, _humanReference, randomSpeed, GlobalVariableSettings.Instance.enemyDamage, GlobalVariableSettings.Instance.enemyMoveSpeedReductor);
         _enemies.Add(enemy.GetComponent<EnemyBehavior>());
     }
 }

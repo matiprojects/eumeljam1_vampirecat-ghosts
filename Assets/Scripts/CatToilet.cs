@@ -27,8 +27,7 @@ public class CatToilet : MonoBehaviour, IInteractable
     public IEnumerator UseToilet(PlayerController playerController)
     {
         PlayerNeeds playerNeeds = playerController._playerNeeds; 
-        
-        StartCoroutine(playerController.MoveToPosition(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.peeing)); 
+        playerController.PlayInteraction(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.peeing);
         
         playerNeeds.ChangeBladderValue(-1000);
         yield return new WaitForSeconds(InteractionDuration);

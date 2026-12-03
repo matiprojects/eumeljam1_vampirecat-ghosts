@@ -27,7 +27,7 @@ public class GameUI : MonoBehaviour
         if (!Instance)
             Instance = this;
         else
-            Destroy(this);
+            Destroy(gameObject);
         
         ResumeGame();
     }

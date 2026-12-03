@@ -20,12 +20,6 @@ public class PlayerNeeds : MonoBehaviour
     private EnemyBehavior _touchingEnemyBehavior;
     private bool setZoomieStateOnce = false; 
     
-    [SerializeField] private int _standardLoosingValue = 2;
-    [SerializeField] private float _loosingSatietyTime = 1f;
-    [SerializeField] private float _gainingBladderTime = 1f;
-    private float _timer_satiety = 0; 
-    private float _timer_bladder = 0;
-    private bool changingValue; 
     
     enum NeedState
     {

@@ -30,7 +30,7 @@ public class AudioManager : MonoBehaviour
         if (!Instance)
             Instance = this; 
         else 
-            Destroy(this);
+            Destroy(gameOver);
 
 
         musicSlider.onValueChanged.AddListener (delegate { SetMusicVolume();});

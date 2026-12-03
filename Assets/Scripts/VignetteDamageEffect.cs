@@ -18,7 +18,8 @@ public class VignetteDamageEffect : MonoBehaviour
         if (!Instance)
             Instance = this;
         else
-            Destroy(Instance);
+            Destroy(gameObject);
+        
         _volume = GetComponent<Volume>();
         if (!_volume.profile.TryGet(out _vignette))
         {
@@ -37,8 +38,12 @@ public class VignetteDamageEffect : MonoBehaviour
         if(GameManager.Instance._gameState == GameState.AttackGameplay)
             StartCoroutine(LerpVignetteIntensity(nightVignette));
     }
+    
     public void ChangeVignetteIntensityByHumanHealth()
     {
+        if (_vignette == null || GameManager.Instance._gameState != GameState.AttackGameplay)
+            return; 
+        
         StopAllCoroutines();
         float currentVignetteValue = Mathf.Clamp(_vignette.intensity.value + 0.1f, 0, maxVignette);
         StartCoroutine(LerpVignetteIntensity(currentVignetteValue));
@@ -47,6 +52,10 @@ public class VignetteDamageEffect : MonoBehaviour
 
     private IEnumerator LerpVignetteIntensity(float targetIntensity)
     {
+        if (_vignette == null)
+            yield break;
+
+        float startIntensity = _vignette.intensity.value; 
         float elapsedTime = 0;
         float duration = 0.4f;
         
@@ -54,9 +63,10 @@ public class VignetteDamageEffect : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
 
-            if(_vignette != null)
-                _vignette.intensity.value = Mathf.Lerp(_vignette.intensity.value, targetIntensity, targetIntensity / duration); 
+            _vignette.intensity.value = Mathf.Lerp(startIntensity, targetIntensity, elapsedTime / duration); 
             yield return null; 
         }
+
+        _vignette.intensity.value = targetIntensity;
     }
 }

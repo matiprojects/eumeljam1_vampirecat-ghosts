@@ -5,10 +5,8 @@ using UnityEngine;
 public class UIElementAnimation : MonoBehaviour
 {
     private RectTransform _rectTransform;
-
     private Coroutine _zoomRoutine; 
     
-    private float normalSize = 1; 
     private bool isWiggling = false;
     
     private void Awake()
@@ -43,7 +41,7 @@ public class UIElementAnimation : MonoBehaviour
         
         while (time <= duration)
         {
-            time += Time.deltaTime;
+            time += Time.unscaledDeltaTime;
             float t = time / duration; 
             buttonRect.localScale = Vector3.Lerp(buttonRect.localScale, targetVector, t); 
             yield return null; 
@@ -66,7 +64,7 @@ public class UIElementAnimation : MonoBehaviour
             float pos = Mathf.Lerp(Mathf.Sin(time * speed) * distance, 0, time / duration);
             _rectTransform.position += new Vector3(pos, 0, 0); 
             
-            time += Time.deltaTime; 
+            time += Time.unscaledDeltaTime; 
             yield return null; 
         }
 
@@ -76,7 +74,7 @@ public class UIElementAnimation : MonoBehaviour
         {
             t = time / duration; 
             _rectTransform.position = Vector3.Lerp(_rectTransform.position, startPosition, t); 
-            time += Time.deltaTime; 
+            time += Time.unscaledDeltaTime; 
             yield return null; 
         }
 

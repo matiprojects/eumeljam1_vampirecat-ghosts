@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
         if(!Instance)
             Instance = this; 
         else
-            Destroy(this);
+            Destroy(gameObject);
     }
 
     private void Start()
@@ -100,15 +100,20 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("Good Morning!", true, false));
                 StartingColorChange(DayColors);
                 survivedNightCount++;
-                float newMultiplicator = survivedNightCount / 3;
-                GlobalVariableSettings.Instance.enemySpawnCooldown += newMultiplicator; 
-                GlobalVariableSettings.Instance.enemySpeed += newMultiplicator; 
-                nightDuration = Mathf.Clamp(nightDuration + newMultiplicator, 0, GlobalVariableSettings.Instance.maxNightDuration); 
+                ScalingStats();
                 GameUI.Instance.UpdateDayCounter();
                 GameUI.Instance.ChangeDayTimeSliderValue(0);
                 OnEndNight.Invoke();
                 break; 
         }
+    }
+
+    private void ScalingStats()
+    {
+        var globalVarSettings = GlobalVariableSettings.Instance;
+        globalVarSettings.enemySpawnCooldown = Mathf.Max(globalVarSettings.enemySpawnCooldown - globalVarSettings.spawnCooldownStep, globalVarSettings.minSpawnCooldown); 
+        globalVarSettings.enemySpeed = Mathf.Max(globalVarSettings.enemySpeed + globalVarSettings.enemySpeedStep, globalVarSettings.maxEnemySpeed); 
+        nightDuration = Mathf.Min(nightDuration + globalVarSettings.nightDurationStep, globalVarSettings.maxNightDuration); 
     }
 
     private void Update()
@@ -121,6 +126,7 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("Daypause");
                 currentNightTime = 0; 
+                _enemySpawner.StoppingSpawner();
                 ChangeGameState(GameState.Daypause);
             }
         }
@@ -130,10 +136,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator StartingNightRoutine()
     {
         StartingColorChange(NightColors);
+        _enemySpawner.StartingSpawner();
         yield return GameUI.Instance.ShowingDayCycleTextRoutine("GEISTERSTUNDE", false, false);
-        
-        yield return new WaitForSeconds(nightDuration);
-        _enemySpawner.StoppingSpawner();
     }
     
     private void StartingColorChange(Color[] colors)

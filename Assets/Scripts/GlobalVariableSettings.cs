@@ -11,6 +11,12 @@ public class GlobalVariableSettings : MonoBehaviour
     public float eatingDuration;
     public float cameraDamageShakeIntensity;
     public float maxNightDuration; 
+    [Header("Spawn Scaling Values")]
+    [SerializeField] public float spawnCooldownStep = 0.2f;
+    [SerializeField] public float minSpawnCooldown = 1f;
+    [SerializeField] public float enemySpeedStep = 0.3f;
+    [SerializeField] public float maxEnemySpeed = 12f;
+    [SerializeField] public float nightDurationStep = 10f;
     [Header("Enemy Animation")]
     public float enemyAttackDuration; 
     public float enemyStrokingDuration;

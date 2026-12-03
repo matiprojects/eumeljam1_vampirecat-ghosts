@@ -11,7 +11,7 @@ public class CameraEffectManager : MonoBehaviour
         if (!Instance)
             Instance = this; 
         else 
-            Destroy(this);
+            Destroy(gameObject);
     }
 
     public void ShakeCamera(CinemachineImpulseSource impulseSource)

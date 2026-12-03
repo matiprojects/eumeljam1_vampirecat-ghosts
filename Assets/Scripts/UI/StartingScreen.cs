@@ -11,7 +11,6 @@ public class StartingScreen : MonoBehaviour
     
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip click; 
-    private bool currentAnimationRunning = false; 
     
     public void ChangeToGameplayScene()
     {
