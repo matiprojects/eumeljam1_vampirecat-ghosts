@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7104520259141286167
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UIMaterial
+  m_Shader: {fileID: -6465566751694194690, guid: afebd01b6bf7c3942b3dded1a42d5825, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BodyTexture:
+        m_Texture: {fileID: 2800000, guid: eb1c43a7224430a4b89cdab5d1445819, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HighlightTexture:
+        m_Texture: {fileID: 2800000, guid: a7acb8a3a160c6d45897b66bbd2d713a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: aa1dc9aca8e522d46ac1e3a6007ce400, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MouthTexture:
+        m_Texture: {fileID: 2800000, guid: a7acb8a3a160c6d45897b66bbd2d713a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OtherTexture:
+        m_Texture: {fileID: 2800000, guid: a7acb8a3a160c6d45897b66bbd2d713a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TeethTexture:
+        m_Texture: {fileID: 2800000, guid: 4c7713c564a4a2345a1a7fd890b19a9f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _bodyTexture:
+        m_Texture: {fileID: 2800000, guid: 4d0dd62e10a04b04880cacc2c3da6815, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _mainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _mainTexture:
+        m_Texture: {fileID: 2800000, guid: e15142be4e103ee429ee7987650d6fc4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _mouthTexture:
+        m_Texture: {fileID: 2800000, guid: 9563d5e3114d50d44856f2a16f9d3d6d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _teethTexture:
+        m_Texture: {fileID: 2800000, guid: 4c7713c564a4a2345a1a7fd890b19a9f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Glossiness: 0.5
+    - _Metallic: 0
+    - _OutlineHighlightThickness: 0
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    m_Colors:
+    - White: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _bodyColor: {r: 0.103773594, g: 0.062463854, b: 0.044544328, a: 1}
+    - _furColor: {r: 0.5471698, g: 0.31229973, b: 0.5418319, a: 1}
+    - _highlightColor: {r: 0.6792453, g: 0.19544315, b: 0.19544315, a: 1}
+    - _highlightOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _mouthColor: {r: 0.4811321, g: 0, b: 0, a: 1}
+    - _otherColor: {r: 0.1981132, g: 0.124288, b: 0.124288, a: 1}
+    - _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _teethColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

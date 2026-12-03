@@ -66,6 +66,9 @@ public class EnemyBehavior : MonoBehaviour, IInteractable
         if(_currentMoveSpeed > _minMoveSpeed)
             _currentMoveSpeed -= _moveSpeedReductor; 
         
+        if(GameManager.Instance._gameState == GameState.Daypause)
+            _animator.SetTrigger("dying");
+        
         Vector3 targetLocation = new Vector3(MoveToObject.transform.position.x, transform.position.y,
             MoveToObject.transform.position.z);
         if (Vector3.Distance(transform.position, targetLocation) >= 0.1f)

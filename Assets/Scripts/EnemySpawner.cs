@@ -45,7 +45,7 @@ public class EnemySpawner : MonoBehaviour
         StopCoroutine(GhostSpawningRoutine);
         foreach (var enemy in _enemies)
         {
-            enemy.IsDisappearing();
+            StartCoroutine(enemy.IsDisappearing());
         }
     }
     
@@ -63,6 +63,7 @@ public class EnemySpawner : MonoBehaviour
     
     private IEnumerator SpawnRoutine()
     {
+        Debug.Log("SpawnRoutine is starting");
         float _timer = 0; 
         while (true)
         {

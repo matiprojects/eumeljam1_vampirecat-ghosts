@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
 using EasyTextEffects;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public enum GameState
 {
@@ -32,7 +30,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float currentNightTime = 0;
     [SerializeField] private float nightDuration = 180;
     [SerializeField] private EnemySpawner _enemySpawner;
-    [SerializeField] private TextEffect _phasenInfoTextEffect;
 
     public Color[] NightColors;
     public Color[] DayColors;
@@ -103,6 +100,10 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("Good Morning!", true, false));
                 StartingColorChange(DayColors);
                 survivedNightCount++;
+                float newMultiplicator = survivedNightCount / 3;
+                GlobalVariableSettings.Instance.enemySpawnCooldown += newMultiplicator; 
+                GlobalVariableSettings.Instance.enemySpeed += newMultiplicator; 
+                nightDuration = Mathf.Clamp(nightDuration + newMultiplicator, 0, GlobalVariableSettings.Instance.maxNightDuration); 
                 GameUI.Instance.UpdateDayCounter();
                 GameUI.Instance.ChangeDayTimeSliderValue(0);
                 OnEndNight.Invoke();
@@ -129,9 +130,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator StartingNightRoutine()
     {
         StartingColorChange(NightColors);
-
         yield return GameUI.Instance.ShowingDayCycleTextRoutine("GEISTERSTUNDE", false, false);
-        _phasenInfoTextEffect.gameObject.SetActive(false);
         
         yield return new WaitForSeconds(nightDuration);
         _enemySpawner.StoppingSpawner();
@@ -139,9 +138,9 @@ public class GameManager : MonoBehaviour
     
     private void StartingColorChange(Color[] colors)
     {
+        VignetteDamageEffect.Instance.DayTimeVignetteIntensity();
         for(int i = 0; i < colors.Length; i++)
             StartCoroutine(ColorChange(colorShaderNames[i], colors[i]));
-        VignetteDamageEffect.Instance.DayTimeVignetteIntensity();
     }
     
 

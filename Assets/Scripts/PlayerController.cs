@@ -106,17 +106,23 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if (_input._zoomieActive && zoomieCooldownTimer >= GlobalVariableSettings.Instance.playerZoomieCooldown)
+        if (_input._zoomieActive) 
         {
-            Debug.Log("Zoomie activated!");
-            zoomieActivated = true;
-            StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("ZOOMIE", true, true));
-            zoomieCooldownTimer = 0; 
-            currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed;
-            lastEnemyDyingDuration = GlobalVariableSettings.Instance.enemyDyingDuration; 
-            GlobalVariableSettings.Instance.enemyDyingDuration =
-                GlobalVariableSettings.Instance.enemyQuicklyStrokingDuration; 
-            GameManager.Instance.zoomieCount++;
+            if (_playerNeeds.BladderValue < _playerNeeds._maxSliderValue)
+            {
+                if (zoomieCooldownTimer >= GlobalVariableSettings.Instance.playerZoomieCooldown &&
+                    _playerNeeds.SatietyValue >= _playerNeeds.EatingDamage)
+                {
+                    zoomieActivated = true;            
+                    _playerNeeds.ChangeSatietyValue(-_playerNeeds.EatingDamage);
+                    StartCoroutine(GameUI.Instance.ShowingDayCycleTextRoutine("ZOOMIE", true, true));
+                    zoomieCooldownTimer = 0; 
+                    currentMovementSpeed = GlobalVariableSettings.Instance.playerMaxMovementSpeed;
+                    lastEnemyDyingDuration = GlobalVariableSettings.Instance.enemyDyingDuration; 
+                    GlobalVariableSettings.Instance.enemyDyingDuration = GlobalVariableSettings.Instance.enemyQuicklyStrokingDuration; 
+                    GameManager.Instance.zoomieCount++;
+                }
+            }
         }
         
         if (zoomieActivated)

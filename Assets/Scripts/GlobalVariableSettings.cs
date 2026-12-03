@@ -9,7 +9,8 @@ public class GlobalVariableSettings : MonoBehaviour
     public float animationTransitionDuration;
     public float peeDuration; 
     public float eatingDuration;
-    public float cameraDamageShakeIntensity; 
+    public float cameraDamageShakeIntensity;
+    public float maxNightDuration; 
     [Header("Enemy Animation")]
     public float enemyAttackDuration; 
     public float enemyStrokingDuration;
@@ -17,8 +18,8 @@ public class GlobalVariableSettings : MonoBehaviour
     public float enemyQuicklyStrokingDuration;
     public float enemyDisappearingDuration;
     [Header("Enemy values in General")]
-    public int enemySpawnCooldown = 5; 
-    public int enemySpeed = 10;
+    public float enemySpawnCooldown = 5; 
+    public float enemySpeed = 10;
     public int enemyReducedSpeed = 8;
     public int enemyDamage = 100;
     public float enemyMoveSpeedReductor = 0.1f; 

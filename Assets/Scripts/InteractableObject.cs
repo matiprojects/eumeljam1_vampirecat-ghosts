@@ -5,7 +5,7 @@ public class InteractableObject : MonoBehaviour
 {
     [SerializeField] private Transform _interactPosition; 
     [SerializeField] private Transform _resetPosition;
-    public bool _canBeInteractedWith; 
+    [NonSerialized] public bool _canBeInteractedWith; 
     
     public Vector3 InteractionPosition
     {
@@ -53,22 +53,6 @@ public class InteractableObject : MonoBehaviour
                 interactionDuration = GlobalVariableSettings.Instance.peeDuration; 
                
             return interactionDuration; 
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            // change Color
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            // change Color
         }
     }
 }

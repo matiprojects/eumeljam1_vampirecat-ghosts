@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a1c082639748a944e83e210c81508340
+guid: aa1dc9aca8e522d46ac1e3a6007ce400
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2293513884912876258
-    second: Gamejam_Props-4_0
+      213: -8414344673848110049
+    second: Gamejam_icons-2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gamejam_Props-4_0
+      name: Gamejam_icons-2_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 2540
-        width: 1019
-        height: 1304
+        x: 33
+        y: 574
+        width: 730
+        height: 497
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,162 +141,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2ea78ad0ab234df10800000000000000
-      internalID: 2293513884912876258
+      spriteID: f145599a91e3a3b80800000000000000
+      internalID: -8414344673848110049
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gamejam_Props-4_1
+      name: Gamejam_icons-2_1
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 2536
-        width: 1019
-        height: 1304
+        x: 779
+        y: 622
+        width: 506
+        height: 453
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bd2a3ca149b2034ab983a889fcd7bb5
-      internalID: 1549384903
+      spriteID: e1b59814fc73f1a428ba4fb3a0b4b4ba
+      internalID: 1999423681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gamejam_Props-4_2
+      name: Gamejam_icons-2_2
       rect:
         serializedVersion: 2
-        x: 2208
-        y: 2579
-        width: 916
-        height: 1231
+        x: 1368
+        y: 599
+        width: 482
+        height: 449
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab3e44fff1ddc044d98e97d209452f51
-      internalID: 892610580
+      spriteID: e16dad1752c1f364ca8932cbaa648e9a
+      internalID: -2121552059
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gamejam_Props-4_3
+      name: Gamejam_icons-2_3
       rect:
         serializedVersion: 2
-        x: 3262
-        y: 2489
-        width: 868
-        height: 1308
+        x: 1462
+        y: 333
+        width: 271
+        height: 201
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46ae816c61d8a294f93ff6b51e1f343f
-      internalID: 851148704
+      spriteID: 171d02f74fd25f14298cc7baf753ce06
+      internalID: -1964700412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gamejam_Props-4_4
+      name: Gamejam_icons-2_4
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 1206
-        width: 2457
-        height: 1162
+        x: 747
+        y: 177
+        width: 321
+        height: 329
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d40977642125484d9bf052725b48a57
-      internalID: -195281886
+      spriteID: bfdf15bfefb48934c9542bda8425370c
+      internalID: -423904427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Gamejam_Props-4_5
+      name: Gamejam_icons-2_5
       rect:
         serializedVersion: 2
-        x: 770
-        y: 1357
-        width: 566
-        height: 639
+        x: 46
+        y: 159
+        width: 646
+        height: 363
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 27439e9f758c99141b25147fa593dd5b
-      internalID: 2041767538
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gamejam_Props-4_6
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 1349
-        width: 591
-        height: 1140
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 431b9f4baffb986429b99b3edc7a44f9
-      internalID: -502995575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Gamejam_Props-4_7
-      rect:
-        serializedVersion: 2
-        x: 416
-        y: 88
-        width: 989
-        height: 1174
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81f15757f57b16e469711691901c50c0
-      internalID: 1999468480
+      spriteID: e80c44c8be0c75e42afa4226535eff9e
+      internalID: 1485215722
       vertices: []
       indices: 
       edges: []
@@ -305,30 +261,24 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: fc01a51770530f442aae94b4d8c43d18
+    spriteID: ed99264d8466f32468c330265c41b1de
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures:
-    - texture: {fileID: 2800000, guid: c59d7e2f6f71e3d4eb1f1df8b853bfb9, type: 3}
+    - texture: {fileID: 2800000, guid: eb1c43a7224430a4b89cdab5d1445819, type: 3}
       name: Texture2
-    - texture: {fileID: 2800000, guid: 906b075a5041aef4c950e6dd806d94a0, type: 3}
-      name: Texture3
-    - texture: {fileID: 2800000, guid: 40e8dd0a8a74afd449f06f8d832bccac, type: 3}
-      name: Texture4
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gamejam_Props-4_0: 2293513884912876258
-      Gamejam_Props-4_1: 1549384903
-      Gamejam_Props-4_2: 892610580
-      Gamejam_Props-4_3: 851148704
-      Gamejam_Props-4_4: -195281886
-      Gamejam_Props-4_5: 2041767538
-      Gamejam_Props-4_6: -502995575
-      Gamejam_Props-4_7: 1999468480
+      Gamejam_icons-2_0: -8414344673848110049
+      Gamejam_icons-2_1: 1999423681
+      Gamejam_icons-2_2: -2121552059
+      Gamejam_icons-2_3: -1964700412
+      Gamejam_icons-2_4: -423904427
+      Gamejam_icons-2_5: 1485215722
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

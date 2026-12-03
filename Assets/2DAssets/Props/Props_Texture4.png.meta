@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c59d7e2f6f71e3d4eb1f1df8b853bfb9
+guid: c4208670015bdad4295bc28eadf7dd48
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6135365559218772567
-    second: Gamejam_Props-1_0
+      213: -8255718580106562093
+    second: Gamejam_Props-3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gamejam_Props-1_0
+      name: Gamejam_Props-3_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 4287
-        height: 3863
+        width: 5772
+        height: 5336
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 75a96643872352550800000000000000
-      internalID: 6135365559218772567
+      spriteID: 3d5f72b21bbcd6d80800000000000000
+      internalID: -8255718580106562093
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gamejam_Props-1_0: 6135365559218772567
+      Gamejam_Props-3_0: -8255718580106562093
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

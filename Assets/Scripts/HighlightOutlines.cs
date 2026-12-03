@@ -12,7 +12,7 @@ public class HighlightOutlines : MonoBehaviour
 
     public void ActivateHighlight()
     {
-        if(GetComponent<InteractableObject>()._canBeInteractedWith)
+        if (GetComponent<InteractableObject>()._canBeInteractedWith)
             _spriteRenderer.material.SetFloat("_OutlineHighlightThickness", GameManager.Instance.outlineThickness);
     }
     

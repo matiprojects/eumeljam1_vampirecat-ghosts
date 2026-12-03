@@ -38,15 +38,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BodyTexture:
-        m_Texture: {fileID: 2800000, guid: c59d7e2f6f71e3d4eb1f1df8b853bfb9, type: 3}
+        m_Texture: {fileID: 2800000, guid: c755051d4654fbc45823669af834eec4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _HighlightTexture:
-        m_Texture: {fileID: 2800000, guid: 906b075a5041aef4c950e6dd806d94a0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1a0da8b7791295d43879a44ff5c0b462, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: a1c082639748a944e83e210c81508340, type: 3}
+        m_Texture: {fileID: 2800000, guid: df888fc6caf071b45bdb44ae8f82e453, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MouthTexture:
@@ -54,7 +54,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OtherTexture:
-        m_Texture: {fileID: 2800000, guid: 40e8dd0a8a74afd449f06f8d832bccac, type: 3}
+        m_Texture: {fileID: 2800000, guid: c4208670015bdad4295bc28eadf7dd48, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TeethTexture:

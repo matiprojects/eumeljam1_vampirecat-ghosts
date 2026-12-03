@@ -62,7 +62,7 @@ public class HumanLogic : MonoBehaviour, IInteractable
         OnHumanIsAwakening?.Invoke();
         isMoving = false;
         disturbedCounter = 0;
-        GlobalVariableSettings.Instance.humanHealth = GlobalVariableSettings.Instance.humanMaxHealth;
+        ChangeHealthValue(GlobalVariableSettings.Instance.humanMaxHealth);
         _isAtComputer = true;
         StartCoroutine(MoveAlongSplineRoutine(_computerSpline.Spline, false, true, true));
     }
@@ -222,20 +222,26 @@ public class HumanLogic : MonoBehaviour, IInteractable
     public IEnumerator DrinkBlood(PlayerController playerController)
     {
         PlayerNeeds playerNeeds = playerController._playerNeeds; 
-        
-        StartCoroutine(playerController.MoveToPosition(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.drinking)); 
- 
-        playerNeeds.ChangeSatietyValue(playerNeeds.EatingDamage);
-        playerNeeds.ChangeBladderValue(playerNeeds.BladderDamage);
-        yield return new WaitForSeconds(InteractionDuration);
-        ChangeHealthValue(-playerNeeds.EatingDamage);
-        _canBeInteractedWith = true;
-
-        disturbedCounter++;
-        if (disturbedCounter >= wakingUpCounter)
+        if (playerNeeds.BladderValue >= playerNeeds._maxSliderValue)
         {
-            IsGoingToToilet();
-            StartCoroutine(ToiletRoutine()); 
+            playerNeeds.SetPeeNeedState();
+        }
+        else
+        {
+            StartCoroutine(playerController.MoveToPosition(ResetPosition, InteractionPosition, InteractionDuration, PlayerController.AnimationBool.drinking)); 
+     
+            playerNeeds.ChangeSatietyValue(playerNeeds.EatingDamage);
+            playerNeeds.ChangeBladderValue(playerNeeds.BladderDamage);
+            yield return new WaitForSeconds(InteractionDuration);
+            ChangeHealthValue(-playerNeeds.EatingDamage);
+            _canBeInteractedWith = true;
+
+            disturbedCounter++;
+            if (disturbedCounter >= wakingUpCounter)
+            {
+                IsGoingToToilet();
+                StartCoroutine(ToiletRoutine()); 
+            }
         }
         yield return null; 
     }
